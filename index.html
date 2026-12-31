@@ -159,6 +159,7 @@ th{color:var(--hi)}
 <li><a href="#sales-mac">Install on a Mac</a>
 <li><a href="#sales-start">First steps</a>
 <li><a href="#sales-ai">Build it with your own AI</a>
+<li><a href="#sales-claude">About Claude Desktop connection</a>
 <li><a href="#sales-office">Use it as a team in one office</a>
 <li><a href="#sales-team-aws">Use it as a team on AWS</a>
 <li><a href="#sales-aws">Run it on AWS for yourself</a>
@@ -402,6 +403,35 @@ th{color:var(--hi)}
 </blockquote>
 <p>Later: "Put the phone number at the top." "Call these Jobs." "Undo that." "Go on where we stopped."</p>
 <p><strong>6. Good to know.</strong> What it builds can go back to an earlier version; what it deletes stays in the recycle bin. At the <strong>bell</strong> you are asked before a change of a field takes values, formatting or links out of records, before an object with records or a field with values is deleted, and before more than 100 records an hour are changed. Only you switch on automations that delete records, change others than the one just saved, or write by a schedule. It gets records only if you allow it; what it reads goes to its maker. What it writes over stays in the record's history. The copied lines hold your key: show nobody. An AI that runs commands reaches your whole computer: let it ask first.</p>
+</article>
+<article class=guide id="g-sales-claude" data-name="About Claude Desktop connection" data-prog="sales-suite" hidden>
+<h1 tabindex=-1>About Claude Desktop connection</h1>
+<h2>What it is</h2>
+<p>A small add-on file, <code>sales-suite.mcpb</code>, that connects Sales Suite to Claude Desktop, the Claude app for your computer. It is optional. Sales Suite works fully without it.</p>
+<h2>Why you would want it</h2>
+<p>Without it, Claude Desktop can't see or change anything in Sales Suite. With it, you can tell Claude what you want in everyday words, and Claude builds it for you: pages, fields, lists, reminders and reports. For example: "Add a field for the gate code" or "Remind me three days after each estimate."</p>
+<p>You don't need this file if you don't use Claude Desktop, or if you'd rather change things yourself in the App Builder. Other AI programs, such as ChatGPT or Gemini, connect without it: see <a href="#sales-ai">Build it with your own AI</a>.</p>
+<h2>How it works</h2>
+<ol>
+<li>You type a request in Claude Desktop.</li>
+<li>Claude passes it to Sales Suite through the add-on. Sales Suite has to be open.</li>
+<li>Sales Suite makes the change. If you don't like it, tell Claude to undo it.</li>
+</ol>
+<p><strong>You decide what Claude may see.</strong> In Sales Suite, open <strong>Settings</strong>, <strong>AI connection</strong>:</p>
+<ul>
+<li><strong>Off:</strong> no AI can use Sales Suite.</li>
+<li><strong>Build only:</strong> Claude can build and change the program, but sees none of your records through this connection. This is how it starts.</li>
+<li><strong>Build and records:</strong> Claude can also read, make and change your records. What it reads goes to Anthropic, the company that makes Claude.</li>
+</ul>
+<p>In a team, the choices are <strong>Off</strong> and <strong>Records</strong>, and Claude can reach only the records that you can.</p>
+<h2>How to set it up</h2>
+<ol>
+<li>Install Sales Suite and Claude Desktop on the same computer, and open both. If your team opens Sales Suite in a browser, you only need Claude Desktop.</li>
+<li>Download <a href="https://github.com/lindenaaron1/sales-suite/releases/latest/download/sales-suite.mcpb" target=_blank rel=noopener>the connection file</a>.</li>
+<li>In Claude Desktop, open <strong>Settings</strong>, <strong>Desktop app</strong>. Choose <strong>Manage</strong> beside <strong>Extensions</strong>, then <strong>Advanced settings</strong>, then <strong>Install Extension</strong>, and pick the file.</li>
+<li>Claude Desktop asks for a <code>SALES_SUITE_KEY</code> and a <code>SALES_SUITE_URL</code>. If you use Sales Suite alone, leave both empty. In a team, make your key in Sales Suite under <strong>Settings</strong>, <strong>AI connection</strong>. Fill in the address only if your team opens Sales Suite in a browser.</li>
+<li>Start a new chat and type: <strong>Use sales-suite and list my apps.</strong> If Claude answers "Sales", it works.</li>
+</ol>
 </article>
 <article class=guide id="g-sales-office" data-name="Use it as a team in one office" data-prog="sales-suite" hidden>
 <h1 tabindex=-1>Sales Suite for a team, in one office</h1>

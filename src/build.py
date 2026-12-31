@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds the one-page site. Usage: python3 build.py <folder with the three repos> <output.html>
-The instruction sheets come straight from the README and guide files of each program."""
+The instruction sheets come straight from the README and guide files of each program,
+except claude-desktop.md in this folder."""
 import re, sys, html, pathlib, textwrap, markdown
 repos, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 here = pathlib.Path(__file__).parent
@@ -49,6 +50,7 @@ G = [
  ('sales-mac', S, 'Install on a Mac', 'Install Sales Suite on a Mac', install(S, 'mac')),
  ('sales-start', S, 'First steps', 'Sales Suite: first steps', section(S, 'First steps')),
  ('sales-ai', S, 'Build it with your own AI', 'Build your own CRM by talking', guide(S, 'AI-GUIDE.md')),
+ ('sales-claude', S, 'About Claude Desktop connection', 'About Claude Desktop connection', (here / 'claude-desktop.md').read_text(encoding='utf-8')),
  ('sales-office', S, 'Use it as a team in one office', 'Sales Suite for a team, in one office', guide(S, 'TEAM-GUIDE-OFFICE.md')),
  ('sales-team-aws', S, 'Use it as a team on AWS', 'Sales Suite for a team, on AWS', guide(S, 'TEAM-GUIDE-AWS.md')),
  ('sales-aws', S, 'Run it on AWS for yourself', 'Run Sales Suite on AWS', guide(S, 'AWS-GUIDE.md')),
