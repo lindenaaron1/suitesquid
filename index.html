@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open Source RIA Software</title>
+<meta name="description" content="Free, open source programs for investment advisers: ERISA Suite, Sales Suite and Archive Suite, for Windows and Mac.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://suitesquid.com/">
+<meta property="og:title" content="Open Source RIA Software">
+<meta property="og:description" content="Free, open source programs for investment advisers: ERISA Suite, Sales Suite and Archive Suite, for Windows and Mac.">
+<meta property="og:url" content="https://suitesquid.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 0 20 20'%3E%3Cpath fill='%236fa8f5' d='M4 0h4v1h-4zM2 1h8v12h-8zM1 2h10v2h-10zM2 13h1v2h-1zM1.5 14.5h1v5.5h-1zM-0.5 19h3v1h-3zM-0.5 18h1v1h-1zM9 13h1v2h-1zM9.5 14.5h1v5.5h-1zM9.5 19h3v1h-3zM11.5 18h1v1h-1zM4 13h1v5h-1zM7 13h1v5h-1z'/%3E%3Cpath d='M3 9h1v2h-1zM8 9h1v2h-1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cascadia+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#0c0c0c;--ink:#cfcfcf;--hi:#f4f4f4;--dim:#949494;--line:#6b6b6b;--soft:#1c1c1c;--bot:#6fa8f5;--u:6px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:24px 0 170px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.55 "Cascadia Mono",Consolas,Menlo,"DejaVu Sans Mono",monospace;overflow-x:clip}
+a{color:var(--hi);text-underline-offset:4px;text-decoration-color:var(--line)}
+a:hover{text-decoration-color:var(--bot)}
+:focus-visible{outline:2px solid var(--bot);outline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+h1,h2,h3,p,ul,ol{margin:0}
+.wrap{padding:24px max(16px,2vw) 190px}
+
+/* the top corner */
+.top{display:flex;gap:16px;align-items:flex-end}
+#home{flex:none;width:calc(var(--u)*13);height:calc(var(--u)*20);position:relative;margin-bottom:10px}
+#home svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:.2}
+.top h1{font-size:16px;line-height:1.5;color:var(--hi);display:inline}
+.top p{line-height:1.5}
+.dim{color:var(--dim)}
+.top a.gh{color:var(--bot);text-decoration:none}
+.top a.gh:hover{text-decoration:underline}
+.say{border-left:2px solid var(--line);padding-left:14px;margin:22px 0 0}
+
+/* a program */
+.ledge{border:0;border-top:1px solid #333;margin:34px 0 26px;height:0}
+.top+.ledge{margin-top:0}
+.prog h2{font-size:20px;line-height:1.3;color:var(--hi)}
+.prog h2::before{content:"❯ ";color:var(--bot)}
+.what{max-width:74ch;margin:8px 0 0;padding-left:2ch}
+.note{max-width:74ch;margin:6px 0 0;padding-left:2ch;color:var(--dim)}
+.row{display:grid;grid-template-columns:15ch minmax(0,1fr);gap:6px 1ch;margin-top:18px;padding-left:2ch}
+
+.row h3{font-size:16px;font-weight:400;color:var(--dim);line-height:44px}
+.row h3::before{content:"⎿ "}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.dl{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border:1px solid var(--line);color:var(--hi);text-decoration:none;font-weight:700}
+.dl small{font-size:14px;font-weight:400;color:var(--dim);margin-left:1ch}
+.dl:hover{border-color:var(--bot);background:#121b29}
+.dl.mine{background:var(--bot);border-color:var(--bot);color:#0c0c0c}
+.dl.mine small{color:#12233d}
+.dl.mine:hover{background:#8dbbf8}
+.docs{list-style:none;padding:0;max-width:1000px;display:grid;grid-template-columns:repeat(auto-fill,minmax(29ch,1fr));gap:0 2ch}
+.docs a{display:block;padding:8px 0;line-height:28px}
+#phone{margin-top:14px;color:var(--hi)}
+
+/* an instruction sheet */
+.back{display:inline-block;padding:10px 0;min-height:44px;color:var(--bot);text-decoration:none}
+.back:hover{text-decoration:underline}
+.guide{max-width:86ch}
+.guide h1{font-size:26px;line-height:1.25;color:var(--hi);margin:10px 0 18px;outline:0;text-wrap:balance}
+.guide h2{font-size:19px;color:var(--hi);margin:34px 0 10px}
+.guide p,.guide ul,.guide ol{margin:0 0 14px}
+.guide ol,.guide ul{padding-left:4ch}
+.guide li{margin-bottom:10px;padding-left:.5ch}
+.guide li::marker{color:var(--bot)}
+.guide strong{color:var(--hi)}
+.guide code{background:var(--soft);padding:1px 5px;overflow-wrap:anywhere;color:var(--hi)}
+.guide pre{background:var(--soft);padding:14px;overflow-x:auto;margin:0 0 6px}
+.guide pre code{padding:0;overflow-wrap:normal}
+.guide blockquote{margin:0 0 14px;padding-left:14px;border-left:2px solid var(--line)}
+.copy{color:var(--bot);min-height:44px;margin-bottom:8px}
+.scroll{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #333;padding:8px 10px;text-align:left;vertical-align:top;min-width:9ch}
+th{color:var(--hi)}
+.foot{color:var(--dim);padding-left:2ch}
+.foot p{margin-bottom:8px;max-width:86ch}
+
+/* the prompt at the bottom */
+#bar{position:fixed;inset:auto 0 0 0;background:var(--bg);padding:0 max(16px,1vw) max(6px,env(safe-area-inset-bottom));z-index:2}
+#fade{position:absolute;inset:-28px 0 100% 0;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.stat{display:flex;justify-content:space-between;gap:2ch;align-items:center;min-height:36px;position:relative}
+#verb{color:var(--bot);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#speed{white-space:nowrap;min-height:36px}
+#box{display:flex;gap:1ch;align-items:center;border:solid var(--line);border-width:1px 0}
+#q{flex:1;font:inherit;color:var(--hi);background:none;border:0;outline:0;height:46px;padding:0}
+#q::placeholder{color:#8a8a8a}
+#box:focus-within{border-color:var(--bot)}
+#mode{color:var(--hi);min-height:36px;text-align:left}
+#mode span{color:var(--dim)}
+#hits{list-style:none;padding:6px 0;margin:0;position:absolute;left:0;right:0;bottom:100%;background:var(--bg);border-top:1px solid var(--line);padding-inline:max(16px,1vw);max-height:60vh;overflow:auto}
+#hits a,#hits button{display:block;width:100%;text-align:left;padding:8px 0;min-height:44px;text-decoration:none;color:var(--ink)}
+#hits .on,#hits a:hover,#hits button:hover{color:var(--bot)}
+#hits p{padding:10px 0}
+
+/* the squid */
+#bot,.pal{position:fixed;left:0;top:0;width:calc(var(--u)*13);height:calc(var(--u)*20);pointer-events:none;z-index:5;will-change:transform}
+.pal{width:39px;height:60px;z-index:4}
+#bot svg,.pal svg{width:100%;height:100%;overflow:visible;display:block}
+.bub{position:fixed;pointer-events:none;z-index:4;border:2px solid var(--bot);opacity:0;animation:bub 2.1s steps(14) forwards}
+@keyframes bub{0%{opacity:.8}to{transform:translate(var(--w),var(--h));opacity:0}}
+.ink{position:fixed;pointer-events:none;z-index:4;background:#2c4a75;animation:ink 1.4s steps(12) forwards}
+@keyframes ink{0%{opacity:.95}25%{transform:translate(var(--w),var(--h));opacity:.9}to{transform:translate(var(--w),calc(var(--h) + 24px));opacity:0}}
+[hidden]{display:none!important}
+@media(max-width:700px){:root{--u:4px}.row{grid-template-columns:minmax(0,1fr);gap:0;padding-left:0}.what,.note,.foot{padding-left:0}@media print{#bar,#bot,.back,.copy,.top{display:none}body,.guide h1,.guide h2,.guide strong,.guide code,a{background:#fff;color:#000}.guide pre{background:#eee}}
+</style>
+<noscript><style>.guide[hidden]{display:block!important}#bar{display:none}</style></noscript>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div id="home" aria-hidden="true"></div>
+  <div>
+    <h1>Open Source RIA Software</h1> <span class="dim">free</span>
+    <p>Three programs for advisers and plan sponsors</p>
+    <p class="dim"><span id="path">C:\Users\you</span> · <a class="gh" href="https://github.com/lindenaaron1?tab=repositories" target="_blank" rel="noopener">/github</a></p>
+  </div>
+</header>
+<hr class="ledge">
+
+<main id="list">
+  <p class="say" id="say" style="margin-top:0">Press the button for your computer. The steps to install it open right after.</p>
+  <p id="phone" hidden>You're on a phone. Open this page on your computer to install a program.</p>
+
+  <section class="prog" style="margin-top:30px">
+    <h2>ERISA Suite</h2>
+    <p class="what">Check the funds in your company's 401(k) or 403(b) plan. It scores each fund against similar ones and shows which pass, which fail, and why.</p>
+    <p class="note">A research tool, not investment advice.</p>
+    <div class="row perch"><h3>Download</h3><div class="btns">
+      <a class="dl" data-os="win" data-guide="erisa-windows" href="https://github.com/lindenaaron1/erisa-suite/releases/latest/download/ERISA-Suite-Setup.exe" target="_blank" rel="noopener">Windows <small>10 or 11</small></a>
+      <a class="dl" data-os="mac" data-guide="erisa-mac" href="https://github.com/lindenaaron1/erisa-suite/releases/latest/download/ERISA-Suite-mac-arm64.dmg" target="_blank" rel="noopener">Mac <small>M1 or newer</small></a>
+      <a class="dl" data-guide="erisa-mac" href="https://github.com/lindenaaron1/erisa-suite/releases/latest/download/ERISA-Suite-mac-x64.dmg" target="_blank" rel="noopener">Mac <small>Intel</small></a>
+    </div></div>
+    <div class="row"><h3>Instructions</h3><ul class="docs">
+<li><a href="#erisa-windows">Install on Windows</a>
+<li><a href="#erisa-mac">Install on a Mac</a>
+<li><a href="#erisa-start">First start</a>
+<li><a href="#erisa-care">Update, back up, remove</a>
+<li><a href="#erisa-limits">What it doesn&#x27;t do</a>
+<li><a href="#erisa-aws">Run it on AWS</a>
+    </ul></div>
+  </section>
+  <hr class="ledge">
+
+  <section class="prog">
+    <h2>Sales Suite</h2>
+    <p class="what">A CRM for leads, customers and deals. You can change every part of it yourself, by clicking or by talking to your own AI. For you alone or for a team.</p>
+    <div class="row perch"><h3>Download</h3><div class="btns">
+      <a class="dl" data-os="win" data-guide="sales-windows" href="https://github.com/lindenaaron1/sales-suite/releases/latest/download/Sales-Suite-Setup.exe" target="_blank" rel="noopener">Windows <small>10 or 11</small></a>
+      <a class="dl" data-os="mac" data-guide="sales-mac" href="https://github.com/lindenaaron1/sales-suite/releases/latest/download/Sales-Suite-mac-arm64.dmg" target="_blank" rel="noopener">Mac <small>M1 or newer</small></a>
+      <a class="dl" data-guide="sales-mac" href="https://github.com/lindenaaron1/sales-suite/releases/latest/download/Sales-Suite-mac-x64.dmg" target="_blank" rel="noopener">Mac <small>Intel</small></a>
+    </div></div>
+    <div class="row"><h3>Add-on</h3><div class="btns">
+      <a class="dl" data-guide="sales-ai" href="https://github.com/lindenaaron1/sales-suite/releases/latest/download/sales-suite.mcpb" target="_blank" rel="noopener">Claude Desktop <small>connection</small></a>
+    </div></div>
+    <div class="row"><h3>Instructions</h3><ul class="docs">
+<li><a href="#sales-windows">Install on Windows</a>
+<li><a href="#sales-mac">Install on a Mac</a>
+<li><a href="#sales-start">First steps</a>
+<li><a href="#sales-ai">Build it with your own AI</a>
+<li><a href="#sales-office">Use it as a team in one office</a>
+<li><a href="#sales-team-aws">Use it as a team on AWS</a>
+<li><a href="#sales-aws">Run it on AWS for yourself</a>
+<li><a href="#sales-care">Update, back up, remove</a>
+<li><a href="#sales-limits">What it doesn&#x27;t do</a>
+    </ul></div>
+  </section>
+  <hr class="ledge">
+
+  <section class="prog">
+    <h2>Archive Suite</h2>
+    <p class="what">Keeps a copy of your e-mails, texts, chats, social media, calls and web pages in your own Amazon (AWS) account.</p>
+    <p class="note">You set this one up in your browser, on Windows or Mac alike. It takes about 30 minutes, and AWS charges about $3 to $4 a month for one person. By itself it doesn't make a firm meet recordkeeping rules.</p>
+    <div class="row perch"><h3>Start here</h3><div class="btns">
+      <a class="dl mine" href="#archive-aws">Set it up <small>Windows or Mac</small></a>
+    </div></div>
+    <div class="row"><h3>Add-ons</h3><div class="btns">
+      <a class="dl" data-guide="archive-iphone" href="https://github.com/lindenaaron1/archive-suite/releases/latest/download/Archive-Suite-Helper-Setup.exe" target="_blank" rel="noopener">iPhone messages <small>Windows</small></a>
+      <a class="dl" data-guide="archive-iphone" href="https://github.com/lindenaaron1/archive-suite/releases/latest/download/archive-suite-helper-mac.sh" target="_blank" rel="noopener">iPhone messages <small>Mac</small></a>
+      <a class="dl" data-guide="archive-android" href="https://github.com/lindenaaron1/archive-suite/releases/latest/download/archive-suite.apk" target="_blank" rel="noopener">Android app</a>
+      <a class="dl" data-guide="archive-browser" href="https://github.com/lindenaaron1/archive-suite/releases/latest/download/archive-suite-extension.zip" target="_blank" rel="noopener">Browser button <small>Chrome, Edge</small></a>
+    </div></div>
+    <div class="row"><h3>Instructions</h3><ul class="docs">
+<li><a href="#archive-aws">Set it up in AWS</a>
+<li><a href="#archive-android">Texts on Android phones</a>
+<li><a href="#archive-iphone">iPhone messages</a>
+<li><a href="#archive-browser">Pages behind a sign-in</a>
+<li><a href="#archive-mail">Copies by e-mail</a>
+<li><a href="#archive-lock">Lock records for 7 years</a>
+<li><a href="#archive-cost">What it costs</a>
+<li><a href="#archive-care">Update, back up, remove</a>
+<li><a href="#archive-limits">What it doesn&#x27;t do</a>
+<li><a href="#archive-privacy">Android app privacy</a>
+<li><a href="https://github.com/lindenaaron1/archive-suite/blob/main/CONNECTORS.md" target="_blank" rel="noopener">All services it can copy</a>
+    </ul></div>
+  </section>
+  <hr class="ledge">
+
+  <footer class="foot">
+    <p>Free to use, change and share under the MIT licence. Something wrong? Report it for <a href="https://github.com/lindenaaron1/erisa-suite/issues" target="_blank" rel="noopener">ERISA Suite</a>, <a href="https://github.com/lindenaaron1/sales-suite/issues" target="_blank" rel="noopener">Sales Suite</a> or <a href="https://github.com/lindenaaron1/archive-suite/issues" target="_blank" rel="noopener">Archive Suite</a>, without anything private in it.</p>
+    <p>This page isn't made by or connected with Anthropic, Microsoft, Apple, Google or Amazon.</p>
+  </footer>
+</main>
+
+<div id="sheet" hidden>
+<a class="back" href="#home">← All downloads</a>
+<article class=guide id="g-erisa-windows" data-name="Install on Windows" data-prog="erisa-suite" hidden>
+<h1 tabindex=-1>Install ERISA Suite on Windows</h1>
+<p><a href="https://github.com/lindenaaron1/erisa-suite/releases/latest/download/ERISA-Suite-Setup.exe" target=_blank rel=noopener>Download for Windows</a></p>
+<p>You need Windows 10 or 11 (64-bit), 8 GB of memory, and <strong>12 GB of free disk space</strong>. You don't need Docker or any other program.</p>
+<p>The files are not signed with a paid certificate, so your computer warns you the first time. That is expected.</p>
+<ol>
+<li>Download the file. If Microsoft Edge warns that it isn't commonly downloaded, point at the message and choose <strong>...</strong>, <strong>Keep</strong>, <strong>Show more</strong>, <strong>Keep anyway</strong>.</li>
+<li>Double-click <code>ERISA-Suite-Setup.exe</code>.</li>
+<li>If you see "Windows protected your PC", choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+<li>The program installs for you alone, without administrator rights, and opens.</li>
+</ol>
+<p>If <strong>Smart App Control</strong> is switched on, Windows will probably block this program, because it is unsigned, and offers no way past it for a single program. Please don't switch your protection off for this. Use another computer, or the <a href="#erisa-aws">AWS guide</a>.</p>
+<p>The download is about 140 MB, and the installed program takes about 500 MB. Its first page comes after half a minute to a minute the first time, and after about 6 to 12 seconds later on.</p>
+<p>To be sure that your file is the real one, compare its SHA-256 with the one in the <a href="https://github.com/lindenaaron1/erisa-suite/releases/latest" target=_blank rel=noopener>release notes</a>. Windows: <code>certutil -hashfile ERISA-Suite-Setup.exe SHA256</code>. Mac: <code>shasum -a 256 &lt;file&gt;</code>.</p>
+</article>
+<article class=guide id="g-erisa-mac" data-name="Install on a Mac" data-prog="erisa-suite" hidden>
+<h1 tabindex=-1>Install ERISA Suite on a Mac</h1>
+<p><a href="https://github.com/lindenaaron1/erisa-suite/releases/latest/download/ERISA-Suite-mac-arm64.dmg" target=_blank rel=noopener>Download for a Mac with M1 or newer</a></p>
+<p><a href="https://github.com/lindenaaron1/erisa-suite/releases/latest/download/ERISA-Suite-mac-x64.dmg" target=_blank rel=noopener>Download for a Mac with Intel</a></p>
+<p><strong>Which Mac do you have?</strong> Open the Apple menu and choose <strong>About This Mac</strong>. If it says <strong>Chip</strong>, take the first file. If it says <strong>Processor</strong> and Intel, take the second.</p>
+<p>You need a Mac with macOS 13.5 or newer, 8 GB of memory, and <strong>12 GB of free disk space</strong>. You don't need Docker or any other program.</p>
+<p>The files are not signed with a paid certificate, so your computer warns you the first time. That is expected.</p>
+<ol>
+<li>Double-click the <code>.dmg</code> file and drag <strong>ERISA Suite</strong> into <strong>Applications</strong>.</li>
+<li>Double-click <strong>ERISA Suite</strong> in Applications. The Mac says it can't check the app. Close the message.</li>
+<li>Open <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong>, scroll down to <strong>Security</strong> and choose <strong>Open Anyway</strong>. The button is there for about an hour after step 2. The Mac asks once more: choose <strong>Open</strong> and give your Mac password. (<a href="https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac" target=_blank rel=noopener>Apple's own page</a>)</li>
+</ol>
+<p>The download is about 140 MB, and the installed program takes about 500 MB. Its first page comes after half a minute to a minute the first time, and after about 6 to 12 seconds later on.</p>
+<p>To be sure that your file is the real one, compare its SHA-256 with the one in the <a href="https://github.com/lindenaaron1/erisa-suite/releases/latest" target=_blank rel=noopener>release notes</a>. Windows: <code>certutil -hashfile ERISA-Suite-Setup.exe SHA256</code>. Mac: <code>shasum -a 256 &lt;file&gt;</code>.</p>
+</article>
+<article class=guide id="g-erisa-start" data-name="First start" data-prog="erisa-suite" hidden>
+<h1 tabindex=-1>ERISA Suite: the first start</h1>
+<p>One page asks for three things:</p>
+<ol>
+<li><strong>Your Tiingo key</strong> (optional). <a href="https://www.tiingo.com" target=_blank rel=noopener>Tiingo</a> sells price data and has a free plan. "Skip for now" is fine: everything that comes from public filings works without it.</li>
+<li><strong>A contact name and e-mail address.</strong> The SEC asks automated programs to say who they are. ERISA Suite sends them to the SEC only.</li>
+<li>A tick that you have read the note above.</li>
+</ol>
+<p>Then it loads the public data. The page shows each step.</p>
+<div class=scroll><table>
+<thead>
+<tr>
+<th></th>
+<th>Time</th>
+<th>Downloaded</th>
+<th>Disk space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Until you can use it</td>
+<td>30 to 60 minutes</td>
+<td>0.8 GB</td>
+<td>about 6 GB</td>
+</tr>
+<tr>
+<td>The history, in the background</td>
+<td>2 h 20 min to 3 h 40 min more</td>
+<td>6.4 GB</td>
+<td>about 8 GB in all</td>
+</tr>
+</tbody>
+</table></div>
+<p>Measured twice on a laptop with 24 GB of memory and a fast internet line, on December 27 and 29, 2026. The slower time is from a computer that was busy with other work. While it loads, the program and its database use up to about 4 GB of memory. You can close the window; a small icon stays while data is loading. If you quit or the computer restarts, it goes on where it stopped when you open it again.</p>
+<h2>Tiingo's plans</h2>
+<p>The free plan is for personal use only. <strong>A company needs Tiingo's business plan.</strong> Tiingo's figures are for your own use, with the business plan for use inside your firm. The report and the Excel file can hold such figures. Ask Tiingo before you give them to anybody else. Your use of Tiingo falls under your own agreement with them. Tell ERISA Suite which plan you have in <strong>Settings</strong>, and it stays under that plan's limits. On the free plan it asks only for your plan's funds, your watch list, funds you opened, the lists (yours, and the program's own two with about 100 funds) and about 40 funds that stand for an index. (<a href="https://www.tiingo.com/about/pricing" target=_blank rel=noopener>Tiingo's prices</a>)</p>
+</article>
+<article class=guide id="g-erisa-care" data-name="Update, back up, remove" data-prog="erisa-suite" hidden>
+<h1 tabindex=-1>ERISA Suite: update, back up, remove</h1>
+<ul>
+<li><strong>Update:</strong> in the menu choose <strong>Help</strong>, <strong>Get the newest version</strong>, download the file and install it over the old one. Save what you typed first: the installer closes the program. Your data stays. The program never looks for updates by itself.</li>
+<li><strong>Back up:</strong> menu <strong>File</strong>, <strong>Back up…</strong> makes one ZIP file with what you made: plan, lists, notes and settings, without your Tiingo key. Public data isn't in it, because it can be loaded again. The file goes to your Documents folder unless you choose another place. <strong>Restore…</strong> reads it back; on a new installation do the first start before that, and pause the load on the page <strong>Jobs</strong> first. Restore only a backup that you made yourself. If your computer copies Documents to OneDrive or iCloud, the backup goes there too.</li>
+<li><strong>Remove:</strong> Windows: <strong>Settings</strong>, <strong>Apps</strong>, <strong>ERISA Suite</strong>, <strong>Uninstall</strong>. Mac: drag the app to the Trash. Your data stays in its folder until you delete that too: <code>%LOCALAPPDATA%\ERISA Suite</code> on Windows, <code>~/Library/Application Support/ERISA Suite</code> on a Mac (menu <strong>File</strong>, <strong>Open the data folder</strong>).</li>
+</ul>
+<h2>Your data</h2>
+<p>Everything stays in that folder on your computer. The program answers only to your own computer. While it runs, another person who is signed in to the same computer could open it too. It has no tracking. It talks to the SEC, the US Treasury and, if you gave a key, Tiingo. The key is stored encrypted and is never shown again in full. The file that opens it is in the same folder, so don't give that folder to anybody.</p>
+</article>
+<article class=guide id="g-erisa-limits" data-name="What it doesn&#x27;t do" data-prog="erisa-suite" hidden>
+<h1 tabindex=-1>What ERISA Suite doesn&#x27;t do</h1>
+<ul>
+<li>It doesn't give advice and doesn't choose funds for you.</li>
+<li><strong>A pass is not a decision.</strong> The program looks at figures such as returns, risk and cost. It doesn't look at everything that matters. A <a href="https://www.federalregister.gov/documents/2026/12/10/2026-25049/fiduciary-duties-in-selecting-designated-investment-alternatives" target=_blank rel=noopener>rule of the US Labor Department</a>, in effect from February 16, 2027, describes one way to choose funds with care. It names performance, fees, liquidity, valuation, a benchmark and complexity. Write down what you looked at and why you decided.</li>
+<li>It isn't an investment manager and doesn't make anybody one.</li>
+<li>It doesn't trade, and it isn't connected to your plan's recordkeeper.</li>
+<li>It knows US mutual funds and ETFs. You can write down other funds, such as collective trusts, by hand.</li>
+<li>A 403(b) plan can usually hold mutual funds but not ETFs, and some 403(b) plans aren't under ERISA. The program doesn't check either.</li>
+<li>It doesn't know which share classes your plan can buy. Classes meant only for other funds and classes with a sales fee are left out of "Better-scoring funds", but one in the list can still be closed or meant for other investors.</li>
+<li>It can't give every fund a score: a fund needs three years of monthly returns. Without Tiingo's business plan the returns come from the SEC's reports, which are about four to seven months behind.</li>
+<li>For ETFs, Tiingo's returns follow the price on the exchange and the SEC's reports follow the value of what the ETF holds. The two can differ by half a point in a month. The program uses the report as soon as there is one.</li>
+<li>A score isn't final on the day it is made. Funds report late and correct what they reported, so the program scores the last four months again every month and the last twelve every quarter, and those scores can change. The screening of an earlier quarter stays as it was recorded.</li>
+<li>It shows costs as the SEC's data has them, with two decimals of a percent. A fund that costs 0.015% stands there with 0.01%.</li>
+<li>It has no sign-in. Don't open it to a network.</li>
+</ul>
+</article>
+<article class=guide id="g-erisa-aws" data-name="Run it on AWS" data-prog="erisa-suite" hidden>
+<h1 tabindex=-1>Run ERISA Suite on AWS</h1>
+<p>Not needed when ERISA Suite is on your own computer. Here it runs on a small server that you reach through a safe connection. It has no sign-in: <strong>never open port 4610, 80 or 443 to the internet.</strong></p>
+<p><strong>You need</strong> an <a href="https://aws.amazon.com/" target=_blank rel=noopener>AWS account</a> <strong>on the Paid plan</strong> (<a href="https://console.aws.amazon.com/billing/home?#/freetier/upgrade" target=_blank rel=noopener>a Free one</a> ends after six months or sooner, and your data with it), and a server with <strong>8 GB of memory and 160 GB of disk</strong>: $44 a month, plus about $2 for daily backups (<a href="https://aws.amazon.com/lightsail/pricing/" target=_blank rel=noopener>prices</a>, read December 29, 2026), also while it is stopped.</p>
+<ol>
+<li>Open <a href="https://lightsail.aws.amazon.com/" target=_blank rel=noopener>Lightsail</a>, <strong>Create instance</strong>: a location near you, <strong>Linux/Unix</strong>, <strong>OS Only</strong>, <strong>Ubuntu 24.04 LTS</strong>.</li>
+<li><strong>Add launch script</strong>: open <a href="https://github.com/lindenaaron1/erisa-suite/blob/main/aws/launch.sh" target=_blank rel=noopener><code>aws/launch.sh</code></a>, choose <strong>Copy raw file</strong> above its text, and paste it. If your time zone isn't New York's, change it near the top, for example to <code>America/Denver</code>.</li>
+<li><a href="https://docs.aws.amazon.com/lightsail/latest/userguide/lightsail-how-to-set-up-ssh.html" target=_blank rel=noopener>SSH key</a>: <strong>Create custom key</strong>, <strong>Create</strong>, a name, <strong>Generate key pair</strong>. Keep the file safe, your only key.</li>
+<li>Choose the plan above (with a public IPv4 address), name it <code>erisa-suite</code>, <strong>Create instance</strong>. If AWS refuses this size to a new account, don't take a smaller one: <a href="https://console.aws.amazon.com/support/home" target=_blank rel=noopener>ask for it</a> under <strong>Account and billing</strong>.</li>
+<li>Open the server, tab <strong>Snapshots</strong>: automatic snapshots on, <strong>Yes, enable</strong>. That is your backup.</li>
+<li>Tab <strong>Networking</strong>: delete the HTTP rule. Edit the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-editing-firewall-rules.html" target=_blank rel=noopener>SSH rule</a>: <strong>Restrict to IP address</strong>, your own (search the web for "what is my IPv4"; it looks like 203.0.113.10; when it changes, set the new one here), and leave <strong>Allow Lightsail browser SSH/RDP</strong> on. If an IPv6 firewall is shown, delete both of its rules. Then in the menu on the left: <strong>Networking</strong>, <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/lightsail-create-static-ip.html" target=_blank rel=noopener><strong>Create static IP</strong></a>, your server.</li>
+<li>Wait about 15 minutes. Download <a href="https://github.com/lindenaaron1/erisa-suite/archive/refs/heads/main.zip" target=_blank rel=noopener>these files</a> to your computer. Windows: right-click the ZIP, <strong>Properties</strong>, tick <strong>Unblock</strong>, <strong>OK</strong>, then <strong>Extract All</strong>. Mac: double-click it. In the folder <code>aws</code>, double-click <strong>connect.cmd</strong> (Windows) or <strong>connect.command</strong> (Mac; if refused the first time: <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong>, <strong>Open Anyway</strong>). Give it the static IP and the key file. It remembers both.</li>
+<li>Your browser opens <code>http://localhost:4610</code>. Leave the small window open. If ERISA Suite is installed here too, close that first. The first load of data can take many hours, and goes on without the window.</li>
+<li><strong>Update:</strong> on the server's page choose <strong>Connect using SSH</strong>. Paste <code>sudo sh /opt/erisa-suite/aws/update.sh</code> there: clipboard icon, paste into its box, right-click the black window, Enter. If the new version doesn't start, the one before comes back. If the page stays away, paste the line again.</li>
+<li><strong>Stop paying:</strong> first save what you made: <strong>Settings</strong>, <strong>Back up</strong> in the program. Then delete the server (its data and automatic snapshots go too), the static IP and snapshots made by hand.</li>
+</ol>
+<p><strong>Back to a snapshot:</strong> tab <strong>Snapshots</strong>, the three dots beside a day, <strong>Keep snapshot</strong>. Then the three dots beside the copy, <strong>Create new instance</strong>, same plan. Do step 6 again (its firewall starts open), move the static IP to it, and type YES when <code>connect</code> asks.</p>
+<p>The steps were checked on AWS's own pages, and the scripts tried on fresh Linux and Windows. Nothing was tried yet on a real Mac or in a real AWS account.</p>
+</article>
+<article class=guide id="g-sales-windows" data-name="Install on Windows" data-prog="sales-suite" hidden>
+<h1 tabindex=-1>Install Sales Suite on Windows</h1>
+<p><a href="https://github.com/lindenaaron1/sales-suite/releases/latest/download/Sales-Suite-Setup.exe" target=_blank rel=noopener>Download for Windows</a></p>
+<p>You need Windows 10 or 11 (64-bit), and 2 GB of free disk space. You don't need Docker or any other program.</p>
+<p>The files are not signed with a paid certificate, so your computer warns you the first time. That is expected.</p>
+<ol>
+<li>Download the file. If Microsoft Edge says that it isn't commonly downloaded, point at the message and choose <strong>...</strong>, <strong>Keep</strong>, <strong>Show more</strong>, <strong>Keep anyway</strong>.</li>
+<li>Double-click <code>Sales-Suite-Setup.exe</code>.</li>
+<li>If you see "Windows protected your PC", choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+<li>The program installs for you alone, without administrator rights, and opens.</li>
+</ol>
+<p>If <strong>Smart App Control</strong> is switched on, Windows will probably block this program, because it is unsigned, and offers no way past it for a single program. Please don't switch your protection off for this. Use another computer, or the <a href="#sales-aws">AWS guide</a>.</p>
+<p>The download is about 140 MB. The first start takes about 15 to 25 seconds, later ones about 4.</p>
+<p>To be sure that your file is the real one, compare its SHA-256 with the one in the <a href="https://github.com/lindenaaron1/sales-suite/releases/latest" target=_blank rel=noopener>release notes</a>. Windows: <code>certutil -hashfile Sales-Suite-Setup.exe SHA256</code>. Mac: <code>shasum -a 256 &lt;file&gt;</code>.</p>
+</article>
+<article class=guide id="g-sales-mac" data-name="Install on a Mac" data-prog="sales-suite" hidden>
+<h1 tabindex=-1>Install Sales Suite on a Mac</h1>
+<p><a href="https://github.com/lindenaaron1/sales-suite/releases/latest/download/Sales-Suite-mac-arm64.dmg" target=_blank rel=noopener>Download for a Mac with M1 or newer</a></p>
+<p><a href="https://github.com/lindenaaron1/sales-suite/releases/latest/download/Sales-Suite-mac-x64.dmg" target=_blank rel=noopener>Download for a Mac with Intel</a></p>
+<p><strong>Which Mac do you have?</strong> Open the Apple menu and choose <strong>About This Mac</strong>. If it says <strong>Chip</strong>, take the first file. If it says <strong>Processor</strong> and Intel, take the second.</p>
+<p>You need a Mac with macOS 13.5 or newer, and 2 GB of free disk space. You don't need Docker or any other program.</p>
+<p>The files are not signed with a paid certificate, so your computer warns you the first time. That is expected.</p>
+<ol>
+<li>Double-click the <code>.dmg</code> file and drag <strong>Sales Suite</strong> into <strong>Applications</strong>.</li>
+<li>Double-click <strong>Sales Suite</strong> in Applications. The Mac says it can't check the app. Close the message.</li>
+<li>Open <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong>, scroll down to <strong>Security</strong> and choose <strong>Open Anyway</strong>. The button is there for about an hour after step 2. The Mac asks once more: choose <strong>Open</strong> and give your Mac password. (<a href="https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac" target=_blank rel=noopener>Apple's own page</a>)</li>
+</ol>
+<p>The download is about 140 MB. The first start takes about 15 to 25 seconds, later ones about 4.</p>
+<p>To be sure that your file is the real one, compare its SHA-256 with the one in the <a href="https://github.com/lindenaaron1/sales-suite/releases/latest" target=_blank rel=noopener>release notes</a>. Windows: <code>certutil -hashfile Sales-Suite-Setup.exe SHA256</code>. Mac: <code>shasum -a 256 &lt;file&gt;</code>.</p>
+</article>
+<article class=guide id="g-sales-start" data-name="First steps" data-prog="sales-suite" hidden>
+<h1 tabindex=-1>Sales Suite: first steps</h1>
+<ol>
+<li>The strip on the left has two icons: <strong>App Builder</strong> and <strong>Sales</strong>. Open <strong>Sales</strong>.</li>
+<li>There is one made-up lead, "TEST LEAD (delete me)". Try things with it.</li>
+<li>Click the round picture at the top right, then <strong>Settings</strong>. Enter your name and e-mail address there, and delete the test lead when you no longer need it.</li>
+<li>Bring your own list: <strong>Import</strong> on a list page reads a CSV or Excel file.</li>
+<li>Change something: open the <strong>App Builder</strong> and pick a page, or choose <strong>Build with AI</strong>.</li>
+</ol>
+</article>
+<article class=guide id="g-sales-ai" data-name="Build it with your own AI" data-prog="sales-suite" hidden>
+<h1 tabindex=-1>Build your own CRM by talking</h1>
+<p><strong>1. Before you start.</strong> Open Sales Suite. The AI must run <strong>on this computer</strong>, not on the web or a phone.</p>
+<p><strong>2. Connect your AI.</strong> <strong>Settings</strong>, <strong>AI connection</strong> shows each step and what to copy. The steps are the makers' own, not tried by us; we tried the talk, with Claude Code. <strong>In a team</strong>, make your key there first; the copied lines hold it. Claude Desktop asks for <code>SALES_SUITE_KEY</code> and, for a server, <code>SALES_SUITE_URL</code>.</p>
+<div class=scroll><table>
+<thead>
+<tr>
+<th>Your AI</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Desktop (<a href="https://support.claude.com/en/articles/10949351" target=_blank rel=noopener>help</a>)</td>
+<td>Download <a href="https://github.com/lindenaaron1/sales-suite/releases/latest/download/sales-suite.mcpb" target=_blank rel=noopener><code>sales-suite.mcpb</code></a>. Settings, Desktop app, Manage beside Extensions, Advanced settings, Install Extension, the file.</td>
+</tr>
+<tr>
+<td>ChatGPT app, Codex (<a href="https://learn.chatgpt.com/docs/extend/mcp" target=_blank rel=noopener>help</a>)</td>
+<td>Settings, MCP servers, Add server: <code>sales-suite</code>, STDIO, the copied command, Save, Restart. Or the copied <code>codex mcp add</code> line in a terminal.</td>
+</tr>
+<tr>
+<td>Gemini: Antigravity (<a href="https://antigravity.google/docs/mcp" target=_blank rel=noopener>help</a>)</td>
+<td>Settings, General, Interface Layout: Software Engineering (if it is there). Plugins, Installed, MCP Servers, Copy Config File Path. Open that file, paste the copied text, save. Three dots beside sales-suite, Restart.</td>
+</tr>
+<tr>
+<td>Claude Code (<a href="https://code.claude.com/docs/en/mcp" target=_blank rel=noopener>help</a>) or Grok Build (<a href="https://docs.grok.com/build/features/mcp-servers" target=_blank rel=noopener>help</a>)</td>
+<td>Run the copied line (<code>claude mcp add</code> or <code>grok mcp add</code>) in a terminal, then type <code>claude</code> or <code>grok</code> there. Claude Code needs a paid plan.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>3. Check it.</strong> In a new chat type: <strong>Use sales-suite and list my apps.</strong> It answers: Sales.</p>
+<p><strong>4. Talk.</strong> Type: <strong>Use sales-suite and help me build my own CRM.</strong> For example:</p>
+<ul>
+<li><strong>AI:</strong> What does your business do? <strong>You:</strong> Landscaping. Two crews.</li>
+<li><strong>AI:</strong> What do you note for a call? Name, phone, address? <strong>You:</strong> Yes. And the gate code.</li>
+<li><strong>AI:</strong> Your steps: Estimate, Scheduled, Done, Paid? <strong>You:</strong> Yes. We forget to call back.</li>
+<li><strong>AI:</strong> I remind you three days after each estimate. Right? <strong>You:</strong> Yes, go.</li>
+</ul>
+<p><strong>5. Or say more at once:</strong></p>
+<blockquote>
+<p>Use sales-suite. My business is [what you do]. I keep track of [for example properties, estimates, crews]. My steps from first contact to paid are [your steps]. Every week I want to see [numbers]. Ask me what else you need, then build it with me part by part.</p>
+</blockquote>
+<p>Later: "Put the phone number at the top." "Call these Jobs." "Undo that." "Go on where we stopped."</p>
+<p><strong>6. Good to know.</strong> What it builds can go back to an earlier version; what it deletes stays in the recycle bin. At the <strong>bell</strong> you are asked before a change of a field takes values, formatting or links out of records, before an object with records or a field with values is deleted, and before more than 100 records an hour are changed. Only you switch on automations that delete records, change others than the one just saved, or write by a schedule. It gets records only if you allow it; what it reads goes to its maker. What it writes over stays in the record's history. The copied lines hold your key: show nobody. An AI that runs commands reaches your whole computer: let it ask first.</p>
+</article>
+<article class=guide id="g-sales-office" data-name="Use it as a team in one office" data-prog="sales-suite" hidden>
+<h1 tabindex=-1>Sales Suite for a team, in one office</h1>
+<p>One computer in the office holds the data: the <strong>main computer</strong>. The others open Sales Suite over your own network. It costs nothing. If people also work from elsewhere, take the <a href="#sales-team-aws">AWS guide</a>.</p>
+<p><strong>You need</strong> a Windows PC or Mac that is on whenever somebody works, the others on the same network, and a phone with a free authenticator app for everybody. A guest Wi-Fi usually keeps computers apart.</p>
+<p><strong>On the main computer</strong></p>
+<ol>
+<li><a href="#sales-windows">Install Sales Suite</a>, or use the one you have. Everything in it stays.</li>
+<li>Open <strong>Settings</strong>, <strong>Team</strong>, <strong>Turn On Team Mode</strong>. Name the team, and choose your sign-in name and password. Set up the authenticator app on your phone, and keep the recovery codes on paper. Only then is team mode on, and you are the first admin.</li>
+<li>Windows may ask whether networks may access <strong>Node.js JavaScript Runtime</strong>. That is the part of Sales Suite the others talk to: press <strong>Allow</strong> (older Windows: tick <strong>Private networks</strong> only, then <strong>Allow access</strong>). You must be an administrator of this computer. For anybody else each answer keeps the others out. Then an administrator opens <strong>Windows Security</strong>, <strong>Firewall &amp; network protection</strong>, <strong>Allow an app through firewall</strong>, <strong>Change settings</strong>, and ticks that name and <strong>Private</strong>. A Mac may ask about <strong>node</strong>: <strong>Allow</strong>. Sales Suite itself lets in only your own private network. If it says that Windows takes that for a public one: Windows <strong>Settings</strong>, <strong>Network &amp; internet</strong>, your connection, <strong>Private network</strong>.</li>
+<li>Open <strong>Settings</strong>, <strong>Office</strong>. Switch on <strong>Keep it awake while it is plugged in</strong>. Under <strong>Daily backup</strong> choose a folder, best on another disk or a USB stick, and press <strong>Save</strong>. While this computer is off or asleep, the others wait. When you close its window, Sales Suite works on as a small icon beside the clock (Mac: in the menu bar). Click the icon to open the window again or to quit.</li>
+<li>Under <strong>People</strong>, <strong>Add a Person</strong>: name, role, manager, apps. <strong>Copy</strong> the invitation and send it to that person alone. It works once, for a short time.</li>
+</ol>
+<p>An <strong>Admin</strong> may do everything. A <strong>Manager</strong> works with their own and their team's records and reports. A <strong>Rep</strong> works with their own records. You change this under <strong>Roles</strong> and <strong>Sharing</strong>.</p>
+<p><strong>On every other computer</strong></p>
+<ol start="6">
+<li><a href="#sales-windows">Install Sales Suite</a> and open it. Copy the whole text your admin sent. Choose <strong>File</strong>, <strong>Join a team…</strong>, and press <strong>Join</strong>.</li>
+<li>Sales Suite names the main computer that the text leads to. If that is the computer of your team, press <strong>Join</strong> again. If you don't know the name, press <strong>Cancel</strong> and ask your admin.</li>
+<li>Choose a password, set up the authenticator app, and keep the recovery codes. What you entered on this computer before stays on it, and comes back with <strong>File</strong>, <strong>Leave the team…</strong>.</li>
+</ol>
+<p>A Mac asks whether Sales Suite may find devices on your local network: <strong>Allow</strong>. Later it is under <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong>, <strong>Local Network</strong>.</p>
+<p><strong>Good to know</strong></p>
+<ul>
+<li><strong>Never open a port in your router</strong>, and don't use a tunnel. Everything between the computers is encrypted.</li>
+<li><strong>The office network:</strong> the main computer remembers the network in which you turned team mode on, by its router. In any other network it lets nobody in: at home, in a hotel, and also after you get a new router. If that network is yours too, an admin says so at the main computer: <strong>Settings</strong>, <strong>Office</strong>, <strong>This Is Our Office Network</strong>, once for each network. Best leave the main computer where it is.</li>
+<li><strong>How the others find it:</strong> by its last addresses, then by its name, then by asking the up to 254 nearest addresses of their own network. So keep all computers behind the same router. Computers behind a second router count as one, and share 50 connections: enough for a few of them. A Windows computer doesn't search a network that Windows calls public, unless it reached the main computer there before. If a computer no longer finds the main computer, the admin sends that person the text from <strong>Settings</strong>, <strong>Office</strong>, <strong>Show the Text</strong>, and they choose <strong>File</strong>, <strong>New text from the admin…</strong>.</li>
+<li><strong>Somebody leaves:</strong> <strong>People</strong>, the menu beside the person, <strong>Deactivate</strong>. They are signed out at once, and you choose who gets their records.</li>
+<li><strong>A lost password or phone:</strong> an admin chooses <strong>Reset Password</strong> or <strong>Reset Second Step</strong> in that menu and sends the new text. The person copies it, chooses <strong>File</strong>, <strong>New text from the admin…</strong>, and presses <strong>Use it</strong>. The only admin can't sign in: on the main computer, <strong>Help</strong>, <strong>An admin can't sign in…</strong>.</li>
+<li><strong>A new main computer:</strong> make a backup with <strong>File</strong>, <strong>Back up…</strong>, and shut Sales Suite on the old one for good. Install it on the new one, and choose the backup under <strong>File</strong>, <strong>Restore…</strong>. Sign in there, and press <strong>Settings</strong>, <strong>Office</strong>, <strong>This Is the Main Computer Now</strong>: until then it lets nobody in. It asks the same when its data was copied to another computer, or put back on a former main computer. Never run two main computers: each would keep a part of your work. Then everybody joins again, as in the next point. If it only asks whether it is still the main computer (it lost its own notes, as after a power cut, or could not make sure that it is the same computer), <strong>This Is Still the Main Computer</strong> changes nothing for the others. Both questions name the network the computer is in, and your yes makes it an office network: answer them in your office.</li>
+<li><strong>After File, Restore…</strong> everybody has the password, authenticator app and role of the backup's day; invitations and AI keys are gone. An admin signs in at the main computer and looks at the list of people shown there: until then nobody else gets in.</li>
+<li><strong>A lost backup or a stolen computer:</strong> at the main computer, <strong>Settings</strong>, <strong>Office</strong>, <strong>Make a New Connection</strong>. Whoever has the backup or the computer finds no way in with it any more, and everybody but you is signed out. Then press <strong>Show the Text</strong>, <strong>Copy</strong>, and send the new text to everybody. On each computer they choose <strong>File</strong>, <strong>Leave the team…</strong>, then <strong>File</strong>, <strong>Join a team…</strong>, and sign in as before. Whoever was invited and has not joined yet needs <strong>New Invitation</strong>, in the menu beside their name under <strong>People</strong>. After a lost backup also reset everybody's password and second step there, and change your own under <strong>My sign-in</strong>. Do it again after you put back a backup that is older than the last new connection.</li>
+<li><strong>The text for joining</strong> is taken out of the clipboard after joining. If Windows keeps a clipboard history (Windows key and V), clear it there too.</li>
+<li>An admin sets the time zone and the currency for the whole team under <strong>Settings</strong>, <strong>General</strong>, and under <strong>Office</strong>, <strong>Sign out after</strong>, how long somebody may do nothing before they must sign in again.</li>
+<li><strong>Stop:</strong> <strong>Settings</strong>, <strong>Office</strong>, <strong>Turn Off Team Mode</strong>. It asks for your password and a code. The others can't reach it any more, and all records stay.</li>
+</ul>
+<p>A backup holds all your customers' data: keep it safe.</p>
+<p><strong>Not there yet:</strong> the computers need addresses of the usual kind (IPv4, such as 192.168.1.20); a network with only the newer kind (IPv6) doesn't work. Not yet tested in a real office, and not on a Mac: there the question about the local network may come again after an update.</p>
+</article>
+<article class=guide id="g-sales-team-aws" data-name="Use it as a team on AWS" data-prog="sales-suite" hidden>
+<h1 tabindex=-1>Sales Suite for a team, on AWS</h1>
+<p>Sales Suite runs on your own server. People install nothing: they open it in the browser of a PC or Mac (not a phone) and sign in with a password and an authenticator app. All in one office? <a href="#sales-office">Office guide</a>.</p>
+<p><strong>You need</strong> an <a href="https://aws.amazon.com/" target=_blank rel=noopener>AWS account</a> <strong>on the Paid plan</strong> (<a href="https://console.aws.amazon.com/billing/home?#/freetier/upgrade" target=_blank rel=noopener>a Free one</a> ends after six months or sooner, with your data) and a server with <strong>2 GB of memory and 60 GB of disk</strong>: $12 a month, plus about $1 for daily copies (<a href="https://aws.amazon.com/lightsail/pricing/" target=_blank rel=noopener>prices</a>, read December 28, 2026), also while stopped. <strong>You need no web address of your own</strong>: its number works, with a real certificate.</p>
+<ol>
+<li><a href="https://lightsail.aws.amazon.com/" target=_blank rel=noopener>Lightsail console</a>, <strong>Create instance</strong>: a location near you, <strong>Linux/Unix</strong>, <strong>OS Only</strong>, <strong>Ubuntu 24.04 LTS</strong>.</li>
+<li><strong>Add launch script</strong>: paste the whole text of <a href="https://github.com/lindenaaron1/sales-suite/blob/main/aws/team-launch.sh" target=_blank rel=noopener><code>aws/team-launch.sh</code></a>. Not New York time? Change <code>TIME_ZONE</code> in it.</li>
+<li>SSH key: <strong>Create custom key</strong>, name it, <strong>Generate key pair</strong>. Keep the file safe.</li>
+<li>Choose the plan above (with public IPv4), <strong>Create instance</strong>. Open it, tab <strong>Snapshots</strong>: automatic snapshots on. A server made from one needs step 5 again.</li>
+<li>Tab <strong>Networking</strong>: attach a static IP (<strong>Create static IP</strong>). Switch <strong>IPv6 networking</strong> off. Under <strong>IPv4 Firewall</strong> leave HTTP as it is; <strong>Add rule</strong>, <strong>HTTPS</strong>, <strong>Create</strong>. Edit the SSH rule: <strong>Restrict to IP address</strong>, your own (again when it changes); <strong>Allow Lightsail browser SSH/RDP</strong> stays on. <strong>Never open anything else.</strong></li>
+<li>Wait about 10 minutes. Choose <strong>Connect using SSH</strong> and paste <code>sudo sales-suite claim-code</code>. Open the address it shows and type the code there as <strong>Claim code</strong>: you become the first admin.</li>
+<li>Under <strong>Settings</strong>, <strong>People</strong>, <strong>Add a Person</strong>, and send each person their invitation. The team's time zone and currency are under <strong>General</strong>. After 30 minutes without a click people are signed out.</li>
+<li>If you want a <strong>name</strong>: in Lightsail, <strong>Domains &amp; DNS</strong>, <strong>Register domain</strong> (a .com is about <a href="https://aws.amazon.com/route53/pricing/" target=_blank rel=noopener>$16 a year</a>). In its DNS zone add an <strong>A record</strong>: <code>crm</code>, your static IP. Then on the server: <code>sudo sales-suite address crm.example.com</code></li>
+</ol>
+<p><strong>Later, on the server</strong> (<strong>Connect using SSH</strong>):
+- <code>sudo sales-suite update</code> once a month brings the newest version, or goes back if that doesn't start.
+- <code>sudo sales-suite backup</code> makes a backup now; one is made every day (<strong>Settings</strong>, <strong>Server</strong> has the hour), and 14 stay. <code>sudo sales-suite restore</code> puts one back and keeps the state before for 14 days. Everybody then has the password, authenticator app and role of that day, and an admin signs in first (of several, it asks which). <code>sudo sales-suite status</code> says whether all is well. <code>sudo sales-suite reset-admin</code> helps an only admin who lost password or phone.</p>
+<p><strong>On your computer</strong> (Command Prompt; on a Mac Terminal, first once <code>chmod 600 &lt;key file&gt;</code>):
+- Copy the newest backup: <code>scp -i &lt;key file&gt; ubuntu@&lt;address&gt;:/var/backups/sales-suite/latest.zip .</code>
+- Move here: in the program you leave, <strong>File</strong>, <strong>Back up…</strong>, then <code>scp -i &lt;key file&gt; &lt;backup file&gt; ubuntu@&lt;address&gt;:move.zip</code>, and on the server <code>sudo sales-suite restore move.zip</code>. It replaces all data and ends invitations and AI keys. If you were alone, repeat step 6. At the end: <code>sudo rm move.zip</code>
+- Move back: make a backup on the server, copy it, and choose it under <strong>File</strong>, <strong>Restore…</strong>.</p>
+<p><strong>Your AI</strong> may do what you may, with a key from <strong>Settings</strong>, <strong>AI connection</strong>, <strong>Make a Key</strong>. Claude Desktop with <a href="https://github.com/lindenaaron1/sales-suite/releases/latest/download/sales-suite.mcpb" target=_blank rel=noopener>this file</a> asks for <code>https://&lt;address&gt;</code> and the key. Others: see that page.</p>
+<p><strong>Stop paying:</strong> first make a backup and copy it. Then delete the server (its records and backups go too), its static IP, and snapshots made by hand. A backup holds all your customers' data: keep it safe. Not yet tried at AWS itself.</p>
+</article>
+<article class=guide id="g-sales-aws" data-name="Run it on AWS for yourself" data-prog="sales-suite" hidden>
+<h1 tabindex=-1>Run Sales Suite on AWS</h1>
+<p>Not needed when Sales Suite is on your own computer. Here it runs on a small server that you reach through a safe connection. It has no sign-in: <strong>never open port 4620, 80 or 443 to the internet.</strong></p>
+<p><strong>You need</strong> an <a href="https://aws.amazon.com/" target=_blank rel=noopener>AWS account</a> <strong>on the Paid plan</strong> (<a href="https://console.aws.amazon.com/billing/home?#/freetier/upgrade" target=_blank rel=noopener>a Free one</a> ends after six months or sooner, and your data with it), and a server with <strong>2 GB of memory and 60 GB of disk</strong>: $12 a month, plus about $1 for daily snapshots (<a href="https://aws.amazon.com/lightsail/pricing/" target=_blank rel=noopener>prices</a>, read December 28, 2026), also while it is stopped.</p>
+<ol>
+<li>Open <a href="https://lightsail.aws.amazon.com/" target=_blank rel=noopener>Lightsail</a>, <strong>Create instance</strong>: a location near you, <strong>Linux/Unix</strong>, <strong>OS Only</strong>, <strong>Ubuntu 24.04 LTS</strong>.</li>
+<li><strong>Add launch script</strong>: open <a href="https://github.com/lindenaaron1/sales-suite/blob/main/aws/launch.sh" target=_blank rel=noopener><code>aws/launch.sh</code></a>, choose <strong>Copy raw file</strong> above its text, and paste it. If your time zone isn't New York's, change it near the top, for example to <code>America/Denver</code>.</li>
+<li><a href="https://docs.aws.amazon.com/lightsail/latest/userguide/lightsail-how-to-set-up-ssh.html" target=_blank rel=noopener>SSH key</a>: <strong>Create custom key</strong>, <strong>Create</strong>, a name, <strong>Generate key pair</strong>. Keep the file safe, your only key.</li>
+<li>Choose the plan above (with a public IPv4 address), name it <code>sales-suite</code>, <strong>Create instance</strong>. If AWS refuses this size to a new account, <a href="https://console.aws.amazon.com/support/home" target=_blank rel=noopener>ask for it</a> under <strong>Account and billing</strong>.</li>
+<li>Open the server, tab <strong>Snapshots</strong>: automatic snapshots on, <strong>Yes, enable</strong>. A server made <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/lightsail-how-to-create-instance-from-snapshot.html" target=_blank rel=noopener>from one</a> needs step 6 again: its firewall starts open.</li>
+<li>Tab <strong>Networking</strong>: delete the HTTP rule. Edit the <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-editing-firewall-rules.html" target=_blank rel=noopener>SSH rule</a>: <strong>Restrict to IP address</strong>, your own (search the web for "what is my IPv4"; it looks like 203.0.113.10; when it changes, set the new one here), and leave <strong>Allow Lightsail browser SSH/RDP</strong> on. If an IPv6 firewall is shown, delete both of its rules. Then in the menu on the left: <strong>Networking</strong>, <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/lightsail-create-static-ip.html" target=_blank rel=noopener><strong>Create static IP</strong></a>, your server.</li>
+<li>Wait about 10 minutes. Download <a href="https://github.com/lindenaaron1/sales-suite/archive/refs/heads/main.zip" target=_blank rel=noopener>these files</a> to your computer. Windows: right-click the ZIP, <strong>Properties</strong>, tick <strong>Unblock</strong>, <strong>OK</strong>, then <strong>Extract All</strong>. Mac: double-click it. In the folder <code>aws</code>, double-click <strong>connect.cmd</strong> (Windows) or <strong>connect.command</strong> (Mac; if refused the first time: <strong>System Settings</strong>, <strong>Privacy &amp; Security</strong>, <strong>Open Anyway</strong>). Give it the static IP and the key file. It remembers both.</li>
+<li>Your browser opens <code>http://localhost:4620</code>. Leave the small window open. If Sales Suite is installed here too, close that first.</li>
+<li><strong>Update:</strong> on the server's page choose <strong>Connect using SSH</strong>. Paste <code>sudo sh /opt/sales-suite/aws/update.sh</code> there: clipboard icon, paste into its box, right-click the black window, Enter. If the new version doesn't start, the one before comes back. <strong>Backup:</strong> made every day, 14 stay. <code>sudo sh /opt/sales-suite/aws/backup.sh</code> makes one now, and with <code>restore</code> behind it puts one back; the state before stays 14 days.</li>
+<li><strong>Stop paying:</strong> first make a backup and copy it to your computer, as its last lines say. Then delete the server (its records and backups go too), the static IP and snapshots made by hand.</li>
+</ol>
+<p><strong>Your AI</strong> (<a href="#sales-ai">guide</a>), after step 7: <code>ssh -i "&lt;key file&gt;" -o StrictHostKeyChecking=accept-new ubuntu@&lt;address&gt; docker exec -i sales-suite node /app/mcp.mjs</code>. Or <code>sales-suite.mcpb</code>, while connected.</p>
+<p>Checked on AWS's pages, fresh Linux and Windows; not yet on a real Mac or in a real AWS account.</p>
+</article>
+<article class=guide id="g-sales-care" data-name="Update, back up, remove" data-prog="sales-suite" hidden>
+<h1 tabindex=-1>Sales Suite: update, back up, remove</h1>
+<ul>
+<li><strong>Update:</strong> in the menu choose <strong>Help</strong>, <strong>Get the newest version</strong>, download the file and install it over the old one. Save what you typed first: the installer closes the program. Your data stays. If you use Claude Desktop, download and install <a href="#sales-ai"><code>sales-suite.mcpb</code></a> again too. The program never looks for updates by itself.</li>
+<li><strong>Back up:</strong> menu <strong>File</strong>, <strong>Back up…</strong> makes one ZIP file with everything: records, files and designs. Keep it safe, because it holds your customers' data. It goes to your Documents folder unless you choose another place; if your computer copies Documents to OneDrive or iCloud, the backup goes there too. <strong>Restore…</strong> reads it back, on Windows and on a Mac alike. Restore only a backup that you made yourself. On a server at AWS a backup is made every day, and one line makes one now or puts one back: <a href="#sales-aws">for yourself</a>, step 9, or <a href="#sales-team-aws">for a team</a>.</li>
+<li><strong>Remove:</strong> Windows: open Windows' own <strong>Settings</strong>, <strong>Apps</strong>, <strong>Installed apps</strong>, and choose the three dots beside Sales Suite, then <strong>Uninstall</strong>. Mac: drag the app to the Trash. Your data stays in its folder until you delete that too: <code>%LOCALAPPDATA%\Sales Suite</code> on Windows, <code>~/Library/Application Support/Sales Suite</code> on a Mac (menu <strong>File</strong>, <strong>Open the data folder</strong>).</li>
+</ul>
+<h2>Your data</h2>
+<p>Everything stays in that folder on your computer. Without team mode the program answers only to your own computer. While it runs, another person who is signed in to the same computer could open it too. It has no tracking and calls no outside service. If you connect an AI, it sees your designs, and it sees your records only when you allow that in <strong>Settings</strong> (the round picture at the top right), <strong>AI connection</strong>. What the AI reads is sent to the company that runs it.</p>
+</article>
+<article class=guide id="g-sales-limits" data-name="What it doesn&#x27;t do" data-prog="sales-suite" hidden>
+<h1 tabindex=-1>What Sales Suite doesn&#x27;t do</h1>
+<ul>
+<li>Its pages need a window at least 1024 pixels wide.</li>
+<li>Without team mode there is no sign-in, so nobody else can open it over a network. Don't try to get around that: switch team mode on.</li>
+<li>It sends no e-mail and makes no calls. An automation that would send something writes down what it would have sent.</li>
+<li>It isn't connected to your mailbox or your phone.</li>
+</ul>
+</article>
+<article class=guide id="g-archive-aws" data-name="Set it up in AWS" data-prog="archive-suite" hidden>
+<h1 tabindex=-1>Set up Archive Suite in your AWS account</h1>
+<p>It all happens in your browser and takes about 30 minutes, most of it waiting.</p>
+<p><strong>You need</strong> an <a href="https://aws.amazon.com/" target=_blank rel=noopener>AWS account</a> on the <strong>Paid plan</strong> (<a href="https://console.aws.amazon.com/billing/home?#/freetier/upgrade" target=_blank rel=noopener>upgrade</a>): AWS <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html" target=_blank rel=noopener>closes a Free plan account</a> after six months or sooner and later deletes everything in it. And a sign-in with <strong>AdministratorAccess</strong> that isn't the root user (<a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started-emergency-iam-user.html" target=_blank rel=noopener>how to make one</a>). <strong>It costs</strong> about $3 a month for one person: see <a href="#archive-cost">the estimate</a>.</p>
+<ol>
+<li>Sign in to the <a href="https://console.aws.amazon.com/" target=_blank rel=noopener>AWS console</a>. At the top right choose the <strong>Region</strong> where your archive is to live; you can't change it later. For copies by e-mail take one that <a href="#archive-mail">receives mail</a>, such as N. Virginia, Ohio or Oregon.</li>
+<li>In the bar at the top choose the <strong>CloudShell</strong> icon (<a href="https://docs.aws.amazon.com/cloudshell/latest/userguide/getting-started.html" target=_blank rel=noopener>help</a>). Wait until its window is ready.</li>
+<li>
+<p>Paste this line and press Enter. If AWS warns about pasted text, choose <strong>Paste</strong>.</p>
+<pre tabindex=0><code>rm -rf /tmp/archive-suite; git clone --depth 1 https://github.com/lindenaaron1/archive-suite /tmp/archive-suite &amp;&amp; bash /tmp/archive-suite/aws/setup.sh</code></pre>
+</li>
+<li>
+<p>Answer three questions: the Region, your e-mail address, and a short name such as <code>archive</code>. Write them down: another Region or name later makes a second, empty archive.</p>
+</li>
+<li>Read the list of what will be made, and type <code>yes</code>.</li>
+<li>Wait about 20 minutes. Press a key now and then, or CloudShell <a href="https://docs.aws.amazon.com/cloudshell/latest/userguide/limits.html" target=_blank rel=noopener>ends</a>. If it ends or a step fails, paste the same line again: it goes on where it stopped. If AWS wants to verify a new account for CloudFront, ask <a href="https://support.console.aws.amazon.com/support/home" target=_blank rel=noopener>AWS Support</a>.</li>
+<li>AWS sends two e-mails. In the one about notices choose <strong>Confirm subscription</strong> within two days. The other holds your first password.</li>
+<li>Open the address that the window shows. Sign in with your e-mail address and that password, choose your own, and set up the authenticator app on your phone.</li>
+<li>Choose <strong>Connections</strong>, add your first service, follow its steps, and press <strong>Test</strong>. After a few minutes the first items are under <strong>Archive</strong>.</li>
+</ol>
+<p><strong>Update:</strong> paste the line of step 3 again. <strong>For the rest, put this at its end:</strong> <code>remove</code> takes the programs away, <code>--email you@example.com</code> changes your sign-in, <code>--new-sign-in</code> replaces a lost authenticator app or an old first password, <code>--budget 50</code> moves the cost notice (now at $25 a month), and <code>delete-item</code> <a href="#archive-care">deletes a single item</a>.</p>
+<p><strong>Lock the records for 7 years (WORM), if you want:</strong> put <code>--lock-years 7</code> at the end of the line, now or later. Nobody can then delete a file until 7 years after it was stored, not even you or AWS. <strong>This can't be undone,</strong> and you pay for the storage all that time: first read <a href="#archive-lock">what it does</a>.</p>
+<p><strong>After a removal</strong> the bucket with your copies stays, and costs money until you empty and delete it in the S3 console. To use it again, put <code>--archive-bucket</code> and its name at the end of the line, in the same Region. Then choose <strong>Settings</strong>, <strong>Make the search new</strong>, and add your connections again.</p>
+<p>The steps were checked against AWS's own pages, and the scripts tested on a fresh Linux machine, but not yet in a real AWS account.</p>
+</article>
+<article class=guide id="g-archive-android" data-name="Texts on Android phones" data-prog="archive-suite" hidden>
+<h1 tabindex=-1>Archive the texts of your firm&#x27;s Android phones</h1>
+<p>The app is for firms that keep a record of their business texts. It copies the SMS and MMS of a phone, with pictures, to the firm's own archive: older ones first, new ones within minutes while Android lets it run. It can't send, change or delete a message.</p>
+<p><strong>Only on phones used for the firm's work, and never in secret.</strong> Tell the person who uses the phone in writing first and, if the phone is their own, get their written yes. Copying somebody's texts in secret is a crime in many places. Tell those you write with where the law asks for it. What the app collects stands in its <a href="#archive-privacy">privacy policy</a>.</p>
+<p><strong>Android will warn you, and that is right.</strong> This app isn't from the Play Store and wants to read all your messages. Go on only if the file comes from this project's release page and nobody pushed you.</p>
+<h2>Install on Android 8 or newer</h2>
+<ol>
+<li>On the web page of your firm's archive open <strong>Devices &gt; Add a phone</strong>, confirm that the firm may archive these messages, press <strong>Go on</strong>, enter whom to leave out, such as family, and press <strong>Go on</strong> again. Leave the square code open.</li>
+<li>On the phone, open this project's <strong>Releases</strong> page in Chrome, press <a href="https://github.com/lindenaaron1/archive-suite/releases/latest/download/archive-suite.apk" target=_blank rel=noopener><code>archive-suite.apk</code></a>, keep the file, and press <strong>Open</strong>.</li>
+<li><strong>Samsung:</strong> if the phone blocks the app, switch off <strong>Settings &gt; Security and privacy &gt; Auto Blocker</strong>. If Android asks about apps from this source, press <strong>Only this time</strong>; on older phones <strong>Settings</strong>, <strong>Allow from this source</strong>, and go back. Press <strong>Install</strong>.</li>
+<li>If Play Protect recommends a scan, press <strong>Scan app</strong>. Read every warning.</li>
+<li>Open <strong>Archive Suite</strong>, press <strong>Scan the code</strong> and hold the phone over the web page. Press <strong>Yes, connect</strong> if the address shown is that of your firm's archive.</li>
+<li>Read what the app collects, press <strong>I agree, allow messages</strong>, and allow what Android asks. If it says <strong>Restricted setting</strong>: open <strong>Settings &gt; Apps &gt; Archive Suite</strong>, press the three dots at the top right and <strong>Allow restricted settings</strong>. Then press <strong>Permissions &gt; SMS &gt; Allow</strong> and go back to the app.</li>
+<li>Leave out numbers if you want, press <strong>Start copying</strong>, then <strong>Let it run in the background</strong> and <strong>Allow</strong>. Samsung: also add it under <strong>Settings &gt; Battery &gt; Background usage limits &gt; Never sleeping apps</strong>.</li>
+<li>If the app shows <strong>Open that setting</strong>, press it and switch off what the app names (Android 15 and newer may call it <strong>Manage app if unused</strong>). Otherwise an app nobody opens for months is stopped.</li>
+<li>Under <strong>Please look at this</strong> press <strong>Check it now</strong>: the test says whether RCS chats are copied. Do it in a chat with a small lock on the send button. If no chat uses RCS yet, say so there: the app asks again in a month.</li>
+</ol>
+<p>Then switch <strong>Allow from this source</strong> off and <strong>Auto Blocker</strong> on again. <strong>Force stop</strong> ends archiving until you open the app. A few picture messages can be archived twice.</p>
+<h2>If the phone refuses to install it</h2>
+<ul>
+<li><strong>"Unverified developer":</strong> from January 2027, country by country, Android refuses apps that aren't registered with Google. If this one isn't: under <strong>Settings &gt; About phone</strong> (Samsung: then <strong>Software information</strong>) press <strong>Build number</strong> seven times. In <strong>Settings &gt; System &gt; Developer options</strong> (or at the end of <strong>Settings</strong>) switch on <strong>Allow apps from unverified developers</strong>, restart, wait 24 hours, confirm, choose seven days or for good, and press <strong>Install anyway</strong>. <a href="https://support.google.com/android/answer/17588095" target=_blank rel=noopener>Google's steps</a></li>
+<li><strong>Play Protect gives no choice:</strong> in most countries it blocks downloaded apps that read messages. Then use a computer and a cable: switch on <strong>USB debugging</strong> in <strong>Developer options</strong>, type <code>adb install archive-suite.apk</code>, press <strong>Allow</strong> on the phone, and switch it off again. <a href="https://developer.android.com/tools/adb" target=_blank rel=noopener>How to get adb</a></li>
+<li><strong>Advanced Protection</strong>, while it is on, blocks every downloaded app and its updates.</li>
+</ul>
+<h2>Check, update and remove</h2>
+<ul>
+<li><strong>Check the file:</strong> its SHA-256 must be the one on the release page. PowerShell: <code>Get-FileHash archive-suite.apk</code>. Mac or Linux: <code>shasum -a 256 archive-suite.apk</code>.</li>
+<li><strong>Update:</strong> install the newer file over the old one, with <strong>Auto Blocker</strong> off and, for an unregistered app, <strong>Allow apps from unverified developers</strong> on. Everything stays set up.</li>
+<li><strong>Remove:</strong> press <strong>Disconnect this phone</strong> in the app and uninstall it. If you connect again, check the left-out numbers. On the web page remove the phone under <strong>Devices</strong>, so that its key stops working. The copies stay in the archive.</li>
+</ul>
+</article>
+<article class=guide id="g-archive-iphone" data-name="iPhone messages" data-prog="archive-suite" hidden>
+<h1 tabindex=-1>Archive iPhone messages</h1>
+<p><strong>Apple lets no app on an iPhone read Messages.</strong> A small helper on your computer reads them where Apple itself puts them: in Messages on a Mac, or in the iPhone's backup on a Windows PC. It only reads, and only while you are signed in. You need macOS 13.5 or newer, or Windows 10 or 11.</p>
+<h2>With a Mac (best: a look every 5 minutes)</h2>
+<ol>
+<li><strong>Mac:</strong> sign in to Messages with your iPhone's Apple Account. <strong>iPhone:</strong> Settings &gt; Apps &gt; Messages &gt; Text Message Forwarding: switch on your Mac (not needed with Messages in iCloud).</li>
+<li><strong>Install:</strong> get <a href="https://github.com/lindenaaron1/archive-suite/releases/latest/download/archive-suite-helper-mac.sh" target=_blank rel=noopener><code>archive-suite-helper-mac.sh</code></a> from this repository's Releases page. In Terminal type <code>sh</code> and a space, drag the file into the window, press Return.</li>
+<li><strong>Connect:</strong> the helper's page opens. On the web page of your archive open <strong>Devices</strong> and choose <strong>Add a computer</strong>. It asks whom to leave out, such as a doctor or a lawyer. Enter their numbers now: the helper sends everything else at once, and the archive deletes nothing. Copy the line, paste it into the helper's page, and say yes if it shows your archive's address.</li>
+<li><strong>Allow reading:</strong> see the helper's page. The file <code>node</code> gets Full Disk Access: it may read all your files, and so may other programs of your account through it. From macOS 27.3 you can try single folders.</li>
+</ol>
+<h2>With a Windows PC (as often as the iPhone is backed up)</h2>
+<ol>
+<li><strong>Install</strong> <a href="https://github.com/lindenaaron1/archive-suite/releases/latest/download/Archive-Suite-Helper-Setup.exe" target=_blank rel=noopener><code>Archive-Suite-Helper-Setup.exe</code></a> from the Releases page. At "Windows protected your PC" click <strong>More info</strong>, then <strong>Run anyway</strong>. Smart App Control, if it is on, refuses the file.</li>
+<li><strong>Connect</strong> as in step 3 above.</li>
+<li><strong>Back up:</strong> connect the iPhone by cable, open Apple Devices (or iTunes), select it &gt; General (iTunes: Summary) &gt; "Back up all of the data on your iPhone to this computer" &gt; <strong>Back Up Now</strong>.</li>
+<li><strong>Every later backup:</strong> the same. The iPhone asks for its passcode; without it there is none.</li>
+</ol>
+<p><strong>With Messages in iCloud</strong> a backup on a computer leaves out what is already in iCloud, Apple says: the Windows way may then get only part of your messages. The Mac way is the sure one.</p>
+<p><strong>Not kept:</strong> what was deleted for good, or taken back with Undo Send, before the helper saw it; on Windows, everything since the last backup; pictures that are only in iCloud, unless they come to the computer within 14 days; names from your contacts, calls, FaceTime, voicemail and other apps.</p>
+<p><strong>Screenshots:</strong> open your archive in Safari, press Share, then <strong>Add to Home Screen</strong>. Send them under <strong>Upload</strong>.</p>
+<p><strong>Check the download</strong> against the SHA-256 list on the release page: <code>certutil -hashfile &lt;file&gt; SHA256</code> (Windows), <code>shasum -a 256 &lt;file&gt;</code> (Mac). <strong>Remove:</strong> Windows: Installed apps. Mac: "Remove Archive Suite Helper" in your home folder's Applications. The archive stays.</p>
+</article>
+<article class=guide id="g-archive-browser" data-name="Pages behind a sign-in" data-prog="archive-suite" hidden>
+<h1 tabindex=-1>The browser button</h1>
+<p><strong>For pages behind a sign-in that have no automatic way</strong>, such as your profile or a post. You click, and the archive gets a picture of the page's whole length, its words, address, title and the time. Nothing happens without your click, and it never signs in for you. Archive only what is yours or what you may archive.</p>
+<p>You need Chrome or Microsoft Edge 121 or newer. <strong>The button is not in the Chrome Web Store or in Edge Add-ons:</strong> you load it yourself, and it isn't updated by itself. It was tested with made-up pages only.</p>
+<h2>Set it up</h2>
+<ol>
+<li>Get <a href="https://github.com/lindenaaron1/archive-suite/releases/latest/download/archive-suite-extension.zip" target=_blank rel=noopener><code>archive-suite-extension.zip</code></a> from the Releases page here. Unpack it into a folder that stays.</li>
+<li>Open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>). Switch on <strong>Developer mode</strong> and leave it on: Chrome enables the button only then. Click <strong>Load unpacked</strong>, choose the folder, and pin <strong>Archive Suite</strong> under the puzzle piece.</li>
+<li>On the web page of your archive open <strong>Devices</strong> and press <strong>Add a browser</strong>. Give it a name, tick the box, press <strong>Go on</strong>, and copy the line that starts with <code>AS1.</code></li>
+<li>Paste it into the settings of the button, which opened by themselves, press <strong>Connect</strong>, and allow the address.</li>
+</ol>
+<h2>Archive a page</h2>
+<p>Wait until the page shows what you want to keep. Click the button, then <strong>Archive this page</strong>. Stay there until it says <strong>Kept</strong>, or <strong>Kept, but not all of it</strong> and why.</p>
+<ul>
+<li><strong>"Not in the archive yet":</strong> the page waits on this computer and is sent by itself.</li>
+<li><strong>Not in the picture:</strong> what is folded up, to the right of the window, further down in a frame that scrolls by itself, or below 50,000 points (about 50 screens). For PDFs use <strong>Upload</strong> on the web page. Pages that change their address while they are scrolled (some forums) can't be kept.</li>
+<li><strong>The words</strong> help the search; the picture counts. Words that repeat in a list may be left out.</li>
+<li><strong>Weekly reminder:</strong> list your own pages in the settings. Once a week a notice comes. Press <strong>Start</strong>, and they open in turn.</li>
+</ul>
+<p><strong>On this computer</strong> lie the button's key and pages that wait, in storage the browser doesn't clear by itself. Whoever can use your account here could read them. <strong>Lost computer:</strong> remove this browser under <strong>Devices</strong>.</p>
+<p><strong>Update:</strong> put the new files into the same folder. In Chrome click the refresh icon beside its on/off switch, in Edge <strong>Reload</strong>. <strong>Remove:</strong> <strong>Disconnect</strong> in the settings, then <strong>Remove</strong> on the browser's page of step 2.</p>
+</article>
+<article class=guide id="g-archive-mail" data-name="Copies by e-mail" data-prog="archive-suite" hidden>
+<h1 tabindex=-1>Copies by e-mail, and files by SFTP</h1>
+<p>Most services need neither. The steps of a connection say so when one does.</p>
+<h2>A mail address for your archive</h2>
+<p>Some services send copies by e-mail: the journal copy of Microsoft 365, Gmail, HCL Domino or any other mail service, the gateway in front of GroupWise, and CurrentClient, CellTrust SL2, Jive, MyRepChat, O2, Redtail, T-Mobile and Zocks. For them the archive gets a mail address of its own.</p>
+<p><strong>You need</strong> an internet domain of your own, and the page where its DNS records are set, mostly where you bought it. Put an unused name in front, such as <code>archive.example.com</code>. Then the mail of your firm stays where it is.</p>
+<ol>
+<li>Open CloudShell as in the <a href="#archive-aws">AWS guide</a>. Paste the line of its step 3 with this at its end, with your own name in it: <code>--mail-domain archive.example.com</code>. If it asks, answer as the first time.</li>
+<li>At the end the window shows four records: one MX and three CNAME, or only the MX if Amazon SES knew this name before. Add them the same day where your domain is managed. Many of these pages add your domain to the name by themselves. Then leave it out: type <code>archive</code> for <code>archive.example.com</code>, and <code>abc._domainkey.archive</code> for the others. Some pages want the <code>10</code> of the MX record in a field <strong>Priority</strong>. AWS links <a href="https://docs.aws.amazon.com/ses/latest/dg/receiving-email-mx-record.html" target=_blank rel=noopener>the help of many providers</a>.</li>
+<li>Wait until the <a href="https://console.aws.amazon.com/ses/" target=_blank rel=noopener>Amazon SES console</a>, in the Region of your archive, shows the name under <strong>Configuration</strong>, <strong>Identities</strong> as <strong>Verified</strong>. This can take some hours.</li>
+<li>In the archive choose <strong>Connections</strong>, add the service, and choose <strong>Copies by e-mail</strong> if it asks for a way. Copy the address under <strong>Step by step</strong> into the service.</li>
+<li>Send a test through the service. Soon the connection shows a <strong>Last copy</strong>. If not, compare the records and the address.</li>
+</ol>
+<p><strong>Who can send to that address.</strong> Anybody who knows it. An ordinary e-mail of a stranger is stored like any e-mail you received, without a mark, as long as it shows its true sender. An e-mail that shows a sender nothing vouches for says so in the archive. At a connection for Microsoft 365 every true copy comes inside a journal report, so an e-mail without one says that too. Give the address to nobody but the service. <strong>It stands in every e-mail that came to it</strong>, in the lines above the text. Whoever gets such an e-mail from you, as a file or in an export, can read it there. The address can't be changed. For a new one, add the service as a new connection, give the service that address, and remove the old connection. What it stored stays in the archive.</p>
+<p><strong>Journal reports of Microsoft 365 and Exchange.</strong> Anybody who knows the address of a connection can send it a false report. So a report is opened only when its sender is proven and you have confirmed that sender once. Until then it is kept as it came, with a warning and with the e-mail as an attachment. A report proves that your mail service had the e-mail in it, not who wrote that e-mail: a stranger can write to you in your own name. If your mail service lets such an e-mail in, the report of it is a true one. Where two reports hold e-mails with the same number (Message-ID) and sender that say different things, the archive keeps both as items of their own, and the later one says so.</p>
+<ul>
+<li>When the first report arrives, the page of the connection names its sender, and you get one e-mail. If it is your own mail service, enter the address under <strong>Journal reports come from</strong> and save. A few minutes later the reports that came before are opened too. Microsoft 365 shows your own domains in its <a href="https://admin.microsoft.com" target=_blank rel=noopener>admin center</a> under <strong>Settings</strong>, <strong>Domains</strong>. Never enter a sender you don't know.</li>
+<li>Microsoft 365 may sign a report without saying in the signature who wrote it. Then the page names the domain that signed, such as <code>example.onmicrosoft.com</code>. Reports about e-mails from outside your firm can't be opened without it. If the domain is yours, enter it under <strong>Journal reports are signed by</strong> and save. That field takes only the domain that Microsoft 365 gave you, which ends with <code>onmicrosoft.com</code>, or a domain of your own addresses. <strong>This proves the domain, but not which sender in it made a report.</strong> Somebody inside your firm could make a false one. A stranger could too, if a rule of your mail service passes on what that person sends. Each e-mail opened this way says so in the archive.</li>
+<li>For that, Exchange's own address in the report has to be in a domain of yours. If the page says that nothing proves the sender, enter all your domains under <strong>Own addresses, numbers and names</strong>, also the one that ends with <code>onmicrosoft.com</code>.</li>
+<li>A domain through which many people send, such as <code>gmail.com</code> or <code>amazonses.com</code>, can't be confirmed.</li>
+<li>To take a yes back, delete the entry and save. Later reports stay closed, and the page asks again. What was opened before stays in the archive.</li>
+<li>When the page asks about a sender and you press <strong>Save</strong> without entering it, that counts as a no. The page doesn't ask about that sender again, and names it below the fields. To say yes later, enter its address and save. Its reports that are here already are opened then too. A save that changes only something else, such as the name or your own addresses, is no answer: the question stays.</li>
+<li>An Exchange server of your own should sign its reports (DKIM). The signature has to cover the line <code>Content-Type</code>. Without a signature a report still counts as proven if the server that sent it may send for the domain in its line <code>From</code> (SPF), and the sender on its envelope is at that domain. You confirm that sender as above. Else only the choice below can open it.</li>
+<li><strong>Reports that nothing proves.</strong> Microsoft 365 may send its reports without a signature. <a href="https://learn.microsoft.com/en-us/answers/questions/1153499/how-to-enable-dkim-for-journaling" target=_blank rel=noopener>An answer in Microsoft's own forum</a> said so in 2023, and nothing newer is known. Then nothing proves who made a report, and it stays closed. You can choose to open such reports: switch on <strong>Open reports that nothing proves</strong> on the page of the connection and save. It is off unless you switch it on. <strong>Whoever learns the address of the connection could then write false e-mails into your archive.</strong> So give that address to nobody but your mail service, and remember that it stands in every e-mail that came to it.</li>
+<li>With that choice a report is opened only if it came to the address of this connection, and if Amazon says that a mail server of Microsoft 365, or one that may send for a domain of your own addresses, sent it. All others stay closed, and the page says so. A report that somebody else is proven to have sent stays closed too: that choice doesn't open it, only your yes to that sender does. So does a report with a signature that shows that another domain made it, and one from a sender of your own domain that you said no to. A signature of somebody else that doesn't show who made the report counts as none: such a report is opened like one without a signature. Each e-mail opened this way is an item of its own, never a newer version of another one, and says that nothing proves its sender. Reports that came before you switched it on are opened too.</li>
+<li>Reports in files that you upload stay closed too.</li>
+<li><strong>All of this was tried with made-up reports only, never with a real one of Microsoft 365 or Exchange.</strong> It isn't known whether a real report carries a signature, or what Amazon says about the server that sent it. So it may be that <strong>Open reports that nothing proves</strong> opens nothing. Look at the first reports in the archive before you rely on this way. If they stay closed, the e-mails are still there, each as an attachment of its report.</li>
+</ul>
+<p><strong>Good to know:</strong> AWS takes mails of up to 40 MB, and only over an encrypted line. It charges <a href="https://aws.amazon.com/ses/pricing/" target=_blank rel=noopener>$0.10 for 1,000 mails</a>, and more for large ones. A mail that Amazon never hands to the archive, or that couldn't be stored for 14 days, stays in the folder <code>mail/</code> of the intake bucket, and nothing tells you. Look there now and then, in the S3 console.</p>
+<p><strong>Regions that receive mail</strong> (<a href="https://docs.aws.amazon.com/general/latest/gr/ses.html#ses_inbound_endpoints" target=_blank rel=noopener>AWS's list</a>, December 2026): all of the US and Europe except Spain and Zurich, and Canada (Central), São Paulo, Cape Town, Tel Aviv, Bahrain, Tokyo, Seoul, Osaka, Mumbai, Singapore, Sydney and Jakarta. Elsewhere the setup stops.</p>
+<h2>A server for files by SFTP</h2>
+<p>Some services, such as Nextiva and Verint Verba, send recordings only to an SFTP server. If your firm has none, the setup makes one. <strong>AWS bills it by the hour, also when nothing arrives:</strong> $0.30 an hour, about $219 a month, and $0.04 a GB (<a href="https://aws.amazon.com/aws-transfer-family/pricing/" target=_blank rel=noopener>US East</a>, December 2026).</p>
+<ol>
+<li>Add the service in the archive with <strong>Files in a folder of my AWS account</strong>. The folder it shows ends with ten letters and digits: the id of the connection.</li>
+<li>Ask the service for its public SSH key. In CloudShell choose <strong>Actions</strong>, <strong>Upload file</strong>, and take that file, for example <code>key.pub</code>.</li>
+<li>Paste the line of step 3 of the AWS guide with this at its end, with your own id in it: <code>--sftp recordings:abcdefghjk:$HOME/key.pub</code></li>
+<li>Give the service the SFTP address that the window shows at the end, and the user name <code>recordings</code>. It signs in with its key.</li>
+</ol>
+<p><strong>Switch off:</strong> the same line with <code>--mail-domain none</code> or <code>--sftp none</code> at its end.</p>
+</article>
+<article class=guide id="g-archive-lock" data-name="Lock records for 7 years" data-prog="archive-suite" hidden>
+<h1 tabindex=-1>Lock the records</h1>
+<p>In AWS the archive can lock what it keeps, so that nobody can delete it for a number of years (WORM: write once, read many). It is off unless you choose it: put <code>--lock-years 7</code> at the end of the line of the <a href="#archive-aws">AWS guide</a>, at the first setup or later. 1 to 30 years are possible. The setup explains the lock and sets it only after you type <code>lock for 7 years</code>.</p>
+<ul>
+<li><strong>What it uses:</strong> S3 Object Lock in <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html" target=_blank rel=noopener>compliance mode</a>. Until the time is over nobody can delete a locked file or make its time shorter: not you, not the root user, not AWS. Only when the whole AWS account is closed do the files go earlier, so keep paying its bills. S3 also has a weaker lock, governance mode, which an administrator with a special right can get around; the setup doesn't offer it.</li>
+<li><strong>It can't be undone.</strong> Something private or wrong that got in stays too, <code>delete-item</code> refuses it, and AWS charges for its storage until the end. If people can ask you to delete their data, find out first what the law says.</li>
+<li><strong>From when:</strong> each file has its own 7 years, from the day it was stored in the archive, not from the date of the message.</li>
+<li><strong>What is there already:</strong> the setup asks whether to lock it too, each file until 7 years after the day it was stored. AWS charges about $5 for each million files. It is the last step, and with many files it can take an hour or more: press Enter now and then, or CloudShell ends. If it breaks off, or you said no at first, paste the same line again: it goes on where it stopped. As long as older files aren't locked, every setup says so at its end.</li>
+<li><strong>What is locked:</strong> every file in the archive bucket: messages, attachments, recordings, and the notes about deletions. Not locked are the search, the catalogue, ZIP files you make, and what still waits to be read in. The search and the catalogue can be made again from the locked files (<strong>Settings</strong>, <strong>Make the search new</strong>).</li>
+<li><strong>What still works:</strong> search, download, updates, and taking the program away. An administrator can still put a newer version or a mark of deletion over a file. The locked one stays below it, but the page and a new search don't show it any more: in the S3 console, <strong>Show versions</strong> shows it, and deleting the mark brings it back.</li>
+<li><strong>If you replicate the bucket</strong> for a second copy: the second bucket needs Object Lock too, and the replication two more rights (<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html" target=_blank rel=noopener>AWS says which</a>). Otherwise new files are no longer copied. Settle that before you set the lock.</li>
+<li><strong>To end it:</strong> <code>--lock-years none</code> locks no new files any more. What is locked stays locked.</li>
+</ul>
+<p>The lock alone doesn't make a firm meet a recordkeeping rule. Such rules also ask for other things, for example that nothing is missing and how records are handed over. Ask the person responsible for your records which time and which way is right for you. The lock was tried with a stand-in for S3 on a computer, not yet in a real AWS account: after you set it, look at one file in the S3 console. Under <strong>Properties</strong>, <strong>Object Lock retention</strong> says <strong>Compliance</strong> and the date.</p>
+</article>
+<article class=guide id="g-archive-cost" data-name="What it costs" data-prog="archive-suite" hidden>
+<h1 tabindex=-1>What Archive Suite costs</h1>
+<p>AWS sends the bill, by use. Estimates for a month, after the first year of copies:</p>
+<div class=scroll><table>
+<thead>
+<tr>
+<th></th>
+<th>1 person, 5 connections</th>
+<th>10 people, 40 connections</th>
+<th>50 people, 200 connections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keys in Secrets Manager ($0.40 each)</td>
+<td>$2.00</td>
+<td>$16.00</td>
+<td>$80.00</td>
+</tr>
+<tr>
+<td>Small programs (Lambda)</td>
+<td>$0 to $1</td>
+<td>$3</td>
+<td>$30</td>
+</tr>
+<tr>
+<td>Files (S3): 10, 100 and 500 GB</td>
+<td>$0.25</td>
+<td>$2.50</td>
+<td>$12.00</td>
+</tr>
+<tr>
+<td>Requests, table, logs</td>
+<td>$0.50</td>
+<td>$2.50</td>
+<td>$10.00</td>
+</tr>
+<tr>
+<td><strong>About</strong></td>
+<td><strong>$3 to $4</strong></td>
+<td><strong>$24</strong></td>
+<td><strong>$132</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>This counts 100 items a day for each person, a look at each connection every 15 minutes, the free use of Lambda that AWS gives each account every month, and AWS's prices for US East (N. Virginia), read on December 28, 2026: <a href="https://aws.amazon.com/lambda/pricing/" target=_blank rel=noopener>Lambda</a>, <a href="https://aws.amazon.com/s3/pricing/" target=_blank rel=noopener>S3</a>, <a href="https://aws.amazon.com/secrets-manager/pricing/" target=_blank rel=noopener>Secrets Manager</a>, <a href="https://aws.amazon.com/dynamodb/pricing/on-demand/" target=_blank rel=noopener>DynamoDB</a>. Not in the table:</p>
+<ul>
+<li><strong>Every year costs a little more</strong>, because the archive deletes nothing. Each GB costs about $0.023 a month, so many recordings or videos cost more.</li>
+<li><strong>Each phone, computer and browser button</strong> has a key of its own: $0.40 a month.</li>
+<li><strong>Copies by e-mail:</strong> AWS charges <a href="https://aws.amazon.com/ses/pricing/" target=_blank rel=noopener>$0.10 for 1,000 mails and $0.09 for 1,000 pieces of 256 KB</a>.</li>
+<li><strong>Old messages</strong> that a service hands over at the start cost once: about $2.50 for 100,000 messages, and the time of the small programs, which wasn't measured.</li>
+</ul>
+<p>An example: 5 people with 200 e-mails and 50 calls a day, and 100 GB at the start, pay about $8 a month at first and $12 after five years.</p>
+<p>Looking less often costs less: open a connection and change <strong>How often to look</strong>. Some services are looked at every 5 or 10 minutes, many once an hour. The time under <strong>Settings</strong> is only for connections without one of their own.</p>
+<p>An own SFTP server is off, because AWS bills it by the hour: about $219 a month. X charges for what is read; CONNECTORS.md says where a service costs extra. AWS e-mails you when your account costs more than $25 in a month; you can choose another amount.</p>
+<p>Anybody who knows the address of your page can load its sign-in, and nothing more. AWS sends out the first 1,000 GB a month for nothing and charges about $85 for each further 1,000 GB. You get an e-mail when it is more than 20 GB in a day, and it says how to stop it.</p>
+</article>
+<article class=guide id="g-archive-care" data-name="Update, back up, remove" data-prog="archive-suite" hidden>
+<h1 tabindex=-1>Archive Suite: update, back up, remove</h1>
+<ul>
+<li><strong>Update</strong> and <strong>remove:</strong> one line each, in the <a href="#archive-aws">AWS guide</a>. Removing keeps the archive bucket.</li>
+<li><strong>Back up:</strong> the archive bucket is the archive. The search can be made again from it at any time (<strong>Settings</strong>, <strong>Make the search new</strong>). For a second copy, S3 can <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html" target=_blank rel=noopener>replicate the bucket</a> to another account. That copies only what comes in from then on; for what is there already, run an S3 Batch Replication job too.</li>
+<li><strong>Restore:</strong> set the archive up again with the same bucket. The <a href="#archive-aws">AWS guide</a> says how.</li>
+<li><strong>Delete a single item:</strong> paste the line of the AWS guide with <code>delete-item</code> at its end. It asks for the folder that the item's page shows under <strong>Where it lies</strong>, and deletes it with every version of its files. Then choose <strong>Settings</strong>, <strong>Make the search new</strong>. A file that is <a href="#archive-lock">locked</a> can't be deleted before its time is over. Until the new search is complete, which can take hours in a large archive, the old one still finds the words. What stays: old search files for about an hour after that, ZIP files you made for up to 14 days, and a line in the catalogue with the service and the times, but no words and no names of others. Some laws give people a right to have their data deleted, and some rules tell a firm to keep records.</li>
+</ul>
+<h2>Your data</h2>
+<p>Everything is in your own AWS account, in a private, encrypted bucket that keeps every version. Keys are kept in AWS Secrets Manager. Nobody else gets anything: there is no tracking and no look for updates. The page has a sign-in with an authenticator app.</p>
+</article>
+<article class=guide id="g-archive-limits" data-name="What it doesn&#x27;t do" data-prog="archive-suite" hidden>
+<h1 tabindex=-1>What Archive Suite doesn&#x27;t do</h1>
+<ul>
+<li><strong>By itself it doesn't make a firm meet SEC, FINRA or state recordkeeping rules.</strong> It saves copies, and it can miss some: <a href="https://github.com/lindenaaron1/archive-suite/blob/main/CONNECTORS.md" target=_blank rel=noopener>CONNECTORS.md</a> says which. Unless you choose <a href="#archive-lock">the lock</a>, whoever has administrator rights in your AWS account can delete records. If a rule tells your firm to keep messages, don't give up your present archive before the person responsible for your records agrees.</li>
+<li>It never sends, changes or deletes anything in your services or on your phone.</li>
+<li>It has no button that deletes a copy. One line in CloudShell <a href="#archive-care">deletes a single item</a>.</li>
+<li>It has one user. There is no review, no approval and no second sign-in.</li>
+<li>It never signs in for you to take pictures of pages, and it doesn't get around a service's protection.</li>
+</ul>
+<p>Connect only accounts that you own or have the right to archive, and tell the people it concerns where the law asks for that.</p>
+<h2>What was tested</h2>
+<p>The connections were tested with made-up answers written after each service's own documentation, not yet with real accounts; CONNECTORS.md says so for each one. The Android app was tested on emulators with Android 8, 10, 16 and 17, not yet on a real phone. The helper was tested with made-up message databases on Windows, on Macs and on Linux. The AWS setup was checked by building its templates. It has not yet been run in a real account. The search was tried on a laptop with 800,000 made-up messages and a stand-in for S3; how quick it is in AWS was not measured.</p>
+<p>If something doesn't work for you, please open an issue, without anything private in it.</p>
+</article>
+<article class=guide id="g-archive-privacy" data-name="Android app privacy" data-prog="archive-suite" hidden>
+<h1 tabindex=-1>Privacy policy of the Android app</h1>
+<p>Last changed: December 29, 2026.</p>
+<p>This policy is for the Android app <strong>Archive Suite</strong> (<code>io.github.lindenaaron1.archivesuite</code>). A firm uses the app to keep a record of the business text messages on its phones. The app copies the messages of the phone it is installed on to <strong>that firm's own archive</strong>. The firm sets the archive up in its own Amazon Web Services (AWS) account.</p>
+<p><strong>The makers of the app get nothing.</strong> The app sends them no messages, no names, no usage data and no crash reports. It has no advertising, and no data is sold.</p>
+<h2>What the app collects</h2>
+<p>It starts only after the person using the phone has connected it to an archive, has read what is collected, has pressed <strong>I agree, allow messages</strong>, and has pressed <strong>Start copying</strong>. From then on it works all the time, even when the app is closed or not in use.</p>
+<div class=scroll><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Why</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text and picture messages (SMS and MMS), older and new ones, sent and received: words, pictures, sound, video and other files, phone numbers, times, and the details the phone keeps with each message</td>
+<td>To keep the firm's record of its messages</td>
+<td>Always, except with numbers that are left out</td>
+</tr>
+<tr>
+<td>Names from the contacts, for the people in those messages</td>
+<td>To show a name beside a number</td>
+<td>Only if <strong>Send names from my contacts</strong> is switched on and Android's question is allowed</td>
+</tr>
+<tr>
+<td>The phone's own number, if it is typed in or stands in a picture message</td>
+<td>To show whose message it is</td>
+<td>If known</td>
+</tr>
+<tr>
+<td>The numbers that are left out, and since when</td>
+<td>So that the firm knows what its record doesn't hold</td>
+<td>When a number is left out or archived again</td>
+</tr>
+<tr>
+<td>The version of the app and of Android, the make and model of the phone, how many messages wait, and problems such as a missing permission</td>
+<td>To tell the firm when copying has stopped</td>
+<td>About twice a day, and when something changes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The camera is used only to read the square code that connects the phone. No picture from it is kept or sent.</p>
+<p>The app can't send, change or delete a message. It doesn't collect the phone's location, calls, or messages of other apps.</p>
+<h2>Who gets it</h2>
+<p>Only the archive whose address the app shows before it connects. The people who run that archive for the firm can read what is copied. The firm decides who they are, and AWS stores the archive for the firm. The app gives the data to nobody else.</p>
+<h2>How it is protected</h2>
+<p>Everything is sent over an encrypted connection (HTTPS). Messages that wait on the phone, and the key to the archive, are encrypted there with a key from Android's key store. They are left out of phone backups.</p>
+<h2>How long it is kept, and how to have it deleted</h2>
+<ul>
+<li><strong>On the phone:</strong> a message waits in the app only until the archive has it. <strong>Disconnect this phone</strong> in the app, or uninstalling it, deletes what the app holds. The messages in the phone's own messages app stay as they are.</li>
+<li><strong>In the archive:</strong> copies are kept until the firm deletes them. Many firms must keep business messages for years by law. Ask the firm for a copy, a correction or a deletion. The makers of the app can't see or delete anything in a firm's archive.</li>
+</ul>
+<h2>Your choices</h2>
+<p>You can leave out numbers, for example your family's, before the first message is copied and at any time after. You can switch names off, take the permissions back in Android's settings, or disconnect the phone. The app has no account of its own.</p>
+<h2>Children</h2>
+<p>The app is made for firms and their staff. It isn't meant for anybody under 18, or for watching children or any other person in secret.</p>
+<h2>Questions</h2>
+<p>About your messages: ask the firm whose archive the phone is connected to. About the app or this policy: write to the e-mail address shown under <strong>App support</strong> on the app's Google Play page. Please don't put private messages into a public issue on GitHub.</p>
+<p>If this policy changes, the new version stands on this page with a new date.</p>
+</article>
+<a class="back" href="#home">← All downloads</a>
+</div>
+</div>
+
+<div id="bar">
+  <div id="fade"></div>
+  <ul id="hits" hidden></ul>
+  <div class="stat"><span id="verb" aria-hidden="true"></span><button id="speed" title="How fast the squid swims"><span class="dim">/speed</span> <b style="font-weight:400">normal</b></button></div>
+  <div id="box"><span aria-hidden="true">❯</span><input id="q" type="text" autocomplete="off" spellcheck="false" aria-label="Find a download or an instruction sheet" placeholder='Try "install on a Mac"'></div>
+  <button id="mode"></button>
+</div>
+<div id="bot" aria-hidden="true"><div class="in"></div></div>
+
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+/* which computer is this? */
+const ua = navigator.userAgent, touch = matchMedia('(hover:none)').matches;
+const phone = /Android|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const os = phone ? '' : /Windows/.test(ua) ? 'win' : /Macintosh/.test(ua) ? 'mac' : '';
+$$('.dl[data-os]').forEach(a => a.classList.toggle('mine', a.dataset.os === os));
+$('#phone').hidden = !phone; $('#say').hidden = phone;
+if (os !== 'win') $('#path').textContent = os === 'mac' ? '/Users/you' : '~';
+
+/* instruction sheets open on the page */
+let listScroll = 0, shown = '';
+const show = () => {
+  const id = location.hash.slice(1), g = id && document.getElementById('g-' + id);
+  if (!shown && g) listScroll = scrollY;
+  $$('.guide').forEach(x => x.hidden = x !== g);
+  $('#list').hidden = !!g; $('#sheet').hidden = !g;
+  if (g) { scrollTo(0, 0); g.querySelector('h1').focus({preventScroll: true}); }
+  else if (shown) scrollTo(0, listScroll);
+  shown = g ? id : '';
+};
+addEventListener('hashchange', show); show();
+$$('.guide pre').forEach(p => {
+  const b = document.createElement('button'); b.className = 'copy'; b.textContent = 'Copy this line';
+  b.onclick = () => navigator.clipboard.writeText(p.textContent.trim()).then(() => b.textContent = 'Copied', () => {
+    getSelection().selectAllChildren(p); b.textContent = 'Selected. Press Ctrl+C or Command+C'; });
+  p.after(b);
+});
+
+/* ---------- the squid ---------- */
+const hits = $('#hits'), el = $('#bot'), home = $('#home'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg', HUE = '#6fa8f5', INK = '#0c0c0c';
+/* Aaron's number 21: 13 blocks wide and 20 high, drawn from a few big boxes: x, y, width, height */
+const BODY = [[4, 0, 4, 1], [2, 1, 8, 12], [1, 2, 10, 2]];
+const box1 = (x, y, w = 1, h = 1) => `M${x - .02} ${y - .02}h${w + .04}v${h + .04}h${-w - .04}z`, half = n => Math.round(n * 2) / 2;
+const bent = (x, o, end) => box1(x, 13, 1, 2) + box1(Math.min(x, x + o), 14.5, 1 + Math.abs(o), .5) + box1(x + o, 14.5, 1, end - 14.5);
+/* t: time, or 0 for the still picture. open: 1 tentacles spread, 0 hanging loose, -1 pressed together behind it. */
+const shape = (t, open, disk, hi) => { let d = BODY.map(b => box1(...b)).join('');
+  const loose = t ? 1 - Math.abs(open) : 0, sway = i => Math.sin(t / 420 + i * 1.8) * .6 * loose;
+  for (const side of [-1, 1]) {   /* the two long ones with curled tips */
+    if (hi && side > 0) { const k = Math.floor(t / 210) % 2; d += box1(9.5, 11.5, 2.5) + box1(11, 9, 1, 3) + box1(11, 9, 1 + k, .5) + box1(11 + k, 7, 1, 2.5) + box1(11 + k, 7, 2.5) + box1(12.5 + k, 7, 1, 1.75); continue; }
+    const x = side < 0 ? 2 : 9, o = half(side * (.5 + open * (open > 0 ? 1.5 : 1.3)) + sway(side + 1)), end = open < -.5 ? 21 : open > .5 ? 18.5 : 20, a = x + o;
+    d += bent(x, o, end);
+    if (open > -.5) { const up = open > .5 ? 2 : 1; d += box1(side < 0 ? a - 2 : a, end - 1, 3) + box1(a + side * 2, end - 1 - up, 1, up); } }   /* pressed together, the curls stretch out */
+  for (const [x, side] of [[4, -1], [7, 1]]) d += bent(x, half(side * Math.max(0, open) * .8 + sway(side + 2) * .8), open < -.5 ? 19 : open > .5 ? 17 : 18);
+  if (disk) d += box1(3.5, 17, 5, 5);
+  return d; };
+const face = (shut, disk) => (shut ? box1(3, 10.5, 1, .5) + box1(8, 10.5, 1, .5) : box1(3, 9, 1, 2) + box1(8, 9, 1, 2)) + (disk ? box1(5, 17, 2) + box1(4.5, 19.5, 3, 1.5) : '');
+const squid = host => { host.innerHTML = `<svg viewBox="-.5 0 13 20"><path fill="${HUE}"/><path fill="${INK}"/></svg>`; const [a, c] = host.querySelectorAll('path');
+  return (t, open = 0, shut = false, disk = false, hi = false) => { a.setAttribute('d', shape(t, open, disk, hi)); c.setAttribute('d', face(shut, disk)); }; };
+const paint = squid(el); squid(home)(0);
+
+const SPEED = {calm: .55, normal: 1, quick: 1.6, turbo: 2.6}, TAU = Math.PI * 2;
+let speed = 'normal', on = !calm, st = 'home', W, H, mode = 0;
+const s = {x: 0, y: 0, vx: 0, vy: 0, rot: 0, want: 0, open: 0, to: 0}, aim = {x: 0, y: 0}, way = {x: 0, y: 0, end: 0};
+let waving = 0, rest = 0, shy = 0, mx = -999, my = -999, wait = 0, pulse = 0, verbT = 0, caught = 0, busy = performance.now(), nextBlink = 2500, disk = 0, spin = 0, pokes = [], painted = 0, phase = '';
+const size = () => { W = el.offsetWidth; H = el.offsetHeight; }; size(); addEventListener('resize', size);
+const floor = () => $('#box').getBoundingClientRect().top;
+const say = (t, ms = 1600) => { $('#verb').textContent = t; verbT = performance.now() + ms; };
+const rnd = (a, z) => a + Math.random() * (z - a), near = (a, z) => Math.atan2(Math.sin(z - a), Math.cos(z - a));
+
+/* rest the mouse on it and it waves */
+const over = (x, y) => Math.abs(x - s.x) < W * .55 && Math.abs(y - s.y) < H * .52;
+const hello = () => { if (st === 'nap') wake(); if (st !== 'drift') return; const now = performance.now(); waving = now + 2600; shy = now + 7000; say('Hello!', 2600); };
+/* bubbles: small hollow squares that rise and fade */
+const bubble = (x, y, n = 1) => { if (document.querySelectorAll('.bub').length > 14) return;
+  for (let i = 0; i < n; i++) { const e = document.createElement('i'), z = Math.random() < .4 ? 6 : 10; e.className = 'bub';
+    e.style.cssText = `left:${x + rnd(-8, 8)}px;top:${y + rnd(-6, 6)}px;width:${z}px;height:${z}px;--w:${rnd(-14, 14)}px;--h:${-rnd(50, 110)}px;animation-delay:${i * 90}ms`;
+    document.body.append(e); setTimeout(() => e.remove(), 2200 + i * 90); } };
+/* ink: a handful of big soft blocks */
+const ink = (x, y, n = 12, r = 46, z = 16) => { for (let i = 0; i < n; i++) { const e = document.createElement('i'), a = Math.random() * TAU, d = Math.sqrt(Math.random()) * r; e.className = 'ink';
+  e.style.cssText = `left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;--w:${Math.round(Math.cos(a) * d / z) * z}px;--h:${Math.round(Math.sin(a) * d / z) * z}px`;
+  document.body.append(e); setTimeout(() => e.remove(), 1500); } };
+const tail = (k = .55) => [s.x - Math.sin(s.rot) * H * k, s.y + Math.cos(s.rot) * H * k];
+
+/* aimless swimming: it picks a spot, by preference one without text under it */
+const free = (x, y) => { const e = document.elementFromPoint(x, y); return !e || !e.closest('p,h1,h2,h3,a,li,pre,table,button,input'); };
+const stroll = () => { const f = floor(); let best = null, top = -1;
+  for (let i = 0; i < 14; i++) { const x = rnd(W, innerWidth - W), y = rnd(H, Math.max(H + 10, f - H));
+    const n = [[0, 0], [-W * .6, 0], [W * .6, 0], [0, -H * .5], [0, H * .5]].filter(([a, c]) => free(x + a, y + c)).length + Math.min(2, Math.hypot(x - s.x, y - s.y) / 300) + Math.random() * 2;
+    if (n > top) { top = n; best = [x, y]; } }
+  if (top < 4) best = [rnd(W, innerWidth - W), f - H * .55];   /* text everywhere: stay low */
+  [way.x, way.y] = best; way.end = performance.now() + rnd(8000, 13000); };
+const drift = () => { st = 'drift'; pulse = performance.now() + 500; stroll(); };
+const dart = (x, y) => { aim.x = Math.max(W * .4, Math.min(innerWidth - W * .4, x)); aim.y = Math.max(H * .4, Math.min(innerHeight - H * .4, y));
+  st = 'dart'; phase = 'load'; wait = performance.now() + 150; s.to = 1; s.vx *= .3; s.vy *= .3; };
+const wake = () => { busy = performance.now(); if (st === 'nap') { say('Awake!'); bubble(s.x, s.y - H / 2, 3); drift(); } };
+const setMode = v => { on = v; $('#mode').innerHTML = v ? 'squid out <span>(press to send it home)</span>' : 'squid at home <span>(press to let it out)</span>';
+  $('#mode').setAttribute('aria-pressed', v); if (v && st === 'home') wait = performance.now() + 700; if (!v && st !== 'home') { st = 'back'; phase = 'load'; wait = 0; say('Going home…'); } };
+$('#mode').onclick = () => setMode(!on);
+$('#speed').onclick = () => { const k = Object.keys(SPEED); speed = k[(k.indexOf(speed) + 1) % k.length]; $('#speed b').textContent = speed;
+  say({calm: 'Taking it easy…', normal: 'Cruising…', quick: 'Picking up speed…', turbo: 'FULL JET'}[speed], 2000); };
+
+/* clicks: it darts to you. Poke it and it inks and flees. */
+addEventListener('pointerdown', e => { wake(); if (!on || st === 'home' || st === 'back') return;
+  const x = e.clientX, y = e.clientY, now = performance.now();
+  if (over(x, y)) { waving = 0; pokes = pokes.filter(t => now - t < 6000).concat(now); spin = 0;
+    if (pokes.length >= 4) { pokes = []; ink(s.x, s.y, 90, Math.max(innerWidth, innerHeight) * .55, 40); say('INK EVERYWHERE'); } else { ink(s.x, s.y); say('Inked!'); }
+    const a = Math.random() * TAU; dart(s.x + Math.cos(a) * 320, Math.min(floor() - H, s.y + Math.sin(a) * 260)); aim.flee = true; return; }
+  if (e.target.closest('#bar')) return; aim.flee = false; dart(x, y); say('Coming…'); }, {passive: true});
+addEventListener('scroll', wake, {passive: true});
+
+/* fast mouse circles make a whirlpool */
+let lastA = 0, turn = 0, turnT = 0, lx = 0, ly = 0;
+addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; wake(); mx = e.clientX; my = e.clientY;
+  const dx = e.clientX - lx, dy = e.clientY - ly; if (dx * dx + dy * dy < 100) return; lx = e.clientX; ly = e.clientY;
+  const a = Math.atan2(dy, dx), now = performance.now(), d = near(lastA, a); lastA = a;
+  if (now - turnT > 260 || Math.abs(d) > 1.7) turn = 0; turnT = now; turn += d;
+  if (Math.abs(turn) > 20 && st === 'drift') { spin = now + 2200; turn = 0; say('Whirlpool!', 2200); bubble(s.x, s.y, 4); } }, {passive: true});
+
+$$('.dl').forEach(a => { if (a.dataset.guide) a.addEventListener('click', () => { if (on) { disk = performance.now() + 8000; say('Carrying your download…', 4000); }
+  setTimeout(() => location.hash = a.dataset.guide, 350); }); });
+
+/* a school of small ones */
+const school = () => { if (calm) return; say('Friends!', 3000); const f = floor(); for (let i = 0; i < 7; i++) { const e = document.createElement('div'); e.className = 'pal'; document.body.append(e); const p = squid(e);
+  const y = rnd(60, f - 80), t0 = performance.now() + i * 220 + rnd(0, 200), T = rnd(4200, 5600);
+  const go = now => { const k = (now - t0) / T; if (k > 1) return e.remove(); const beat = (now - t0) % 800 / 800;
+    e.style.transform = `translate(${-60 + Math.max(0, k + Math.sin(k * 40) * .004) * (innerWidth + 120)}px,${y + Math.sin(k * 9 + i) * 26}px) rotate(90deg)`; p(now, beat < .3 ? 1 : -.8); requestAnimationFrame(go); };
+  requestAnimationFrame(go); } };
+
+let last = performance.now();
+const frame = now => {
+  const dt = Math.min(.033, (now - last) / 1000), v = SPEED[speed], f = floor(); last = now; let drag = 1.1;
+  if (st === 'home') { const r = home.getBoundingClientRect(); s.x = r.left + W / 2; s.y = r.top + H / 2; s.rot = s.want = 0; s.to = on && now > wait - 260 ? 1 : 0; s.vx = s.vy = 0;
+    if (on && now > wait) { say('Here I come…'); dart(Math.min(innerWidth - W, s.x + Math.max(220, innerWidth * .45)), Math.min(f - H, 260)); aim.flee = true; } }
+  else if (st === 'dart' || st === 'back') {
+    if (st === 'back') { const r = home.getBoundingClientRect(); aim.x = r.left + W / 2; aim.y = Math.max(-H, r.top + H / 2); }
+    const dx = aim.x - s.x, dy = aim.y - s.y, d = Math.hypot(dx, dy); drag = 2.6;
+    if (d > 24) s.want = Math.atan2(dx, -dy);
+    if (phase === 'load') { s.to = 1; if (now > wait) { const S = Math.min(1050 * v, d * 3.6 + 40); s.vx = dx / (d || 1) * S; s.vy = dy / (d || 1) * S; phase = 'glide'; wait = now + 330 / Math.sqrt(v); s.to = -1; bubble(...tail(), 2); } }
+    else if (now > wait) { phase = 'load'; wait = now + 120 / Math.sqrt(v); }
+    if (d < Math.max(20, Math.hypot(s.vx, s.vy) * dt * 1.2)) { s.vx *= .08; s.vy *= .08;
+      if (st === 'back') { st = 'home'; say(''); }
+      else if (aim.flee) drift();
+      else { st = 'hold'; wait = now + 1100; caught++; say(caught === 1 ? 'Got you!' : `Got you! ${caught} times`, 1800); bubble(s.x, s.y - H / 2, 2); } } }
+  else if (st === 'hold') { s.want = 0; s.to = Math.sin(now / 110) * .5 + .4; drag = 5; if (now > wait) drift(); }
+  else if (st === 'nap') { const y = f - H * .5; s.want = 0; s.to = 0; drag = 4; s.y += (y + Math.sin(now / 900) * 2 - s.y) * Math.min(1, dt * 1.6); if (now > pulse) { pulse = now + 2600; bubble(s.x + W * .2, s.y - H * .3); } }
+  else if (now < waving) { s.want = 0; s.to = 0; drag = 5; pulse = now + 500; phase = ''; }
+  else { /* drift */
+    if (!over(mx, my)) rest = now; else if (now - rest > 450 && now > shy) hello();
+    const dx = way.x - s.x, dy = way.y - s.y, d = Math.hypot(dx, dy) || 1, low = dy > 40;
+    if (d < 50 || now > way.end || way.y > f) stroll();
+    if (now > pulse) { pulse = now + rnd(1200, 1900) / v; phase = 'load'; wait = now + 260; }
+    if (phase === 'load') { s.to = .9; if (now > wait) { const S = (low ? 80 : 150) * v; s.vx += dx / d * S; s.vy += dy / d * S * (low ? .6 : 1); phase = 'glide'; s.to = -.9; wait = now + 420; if (Math.random() < .45) bubble(...tail()); } }
+    else if (now > wait) s.to = 0;
+    s.vy += 7 * dt; const h = Math.atan2(dx, -dy), m = low ? .2 : .42; s.want = Math.max(-m, Math.min(m, h));
+    if (now - busy > 45000) { st = 'nap'; pulse = 0; say('Napping…', 1e9); }
+  }
+  const k = Math.exp(-drag * dt); s.vx *= k; s.vy *= k; s.x += s.vx * dt; s.y += s.vy * dt;
+  if (st === 'drift') { s.x = Math.max(W * .6, Math.min(innerWidth - W * .6, s.x)); s.y = Math.max(H * .5, Math.min(f - H * .5, s.y)); }
+  if (now < spin) s.rot += 11 * dt; else s.rot += near(s.rot, s.want) * Math.min(1, dt * (st === 'drift' ? 2.4 : 16));
+  s.open += (s.to - s.open) * Math.min(1, dt * (st === 'drift' ? 9 : 22));
+  if (now > verbT) say('', 1e9);
+  if (now > nextBlink + 140) nextBlink = now + rnd(2000, 5500);
+  if (now - painted > 70) { painted = now; home.style.visibility = st === 'home' ? 'hidden' : ''; paint(st === 'home' && s.open < .1 ? 0 : now, s.open, st === 'nap' || now > nextBlink, now < disk, st === 'drift' && now < waving); }
+  el.style.transform = `translate(${s.x - W / 2}px,${s.y - H / 2}px) rotate(${s.rot}rad) scale(${1 + s.open * .07},${1 - s.open * .07})`;
+  requestAnimationFrame(frame);
+};
+setMode(on); wait = performance.now() + 1300; requestAnimationFrame(frame);
+
+/* ---------- the prompt ---------- */
+const act = (t, f, k = '') => ({t, k, f});
+const progName = {'erisa-suite': 'ERISA Suite', 'sales-suite': 'Sales Suite', 'archive-suite': 'Archive Suite'};
+const extra = {'erisa-suite': '401k 403b funds plan screener', 'sales-suite': 'crm leads customers', 'archive-suite': 'amazon records compliance backup messages'};
+const items = [
+  ...$$('.dl').map(a => { const n = a.closest('.prog').querySelector('h2').textContent; return act(`Download ${n}: ${a.textContent.trim().replace(/\s+/g, ' ')}`, () => a.click(), 'get install setup ' + (a.dataset.os === os ? 'my computer' : '')); }),
+  ...$$('.guide').map(g => act(`${progName[g.dataset.prog]}: ${g.dataset.name}`, () => location.hash = g.id.slice(2), 'help instructions guide how uninstall delete ' + extra[g.dataset.prog] + (/care/.test(g.id) ? '' : ' '))),
+];
+const cmd = {'/wave': hello, '/friends': school, '/ink': () => ink(s.x, s.y, 90, Math.max(innerWidth, innerHeight) * .55, 40),
+  '/spin': () => { spin = performance.now() + 2200; say('Whirlpool!', 2200); }, '/nap': () => { if (st === 'drift') { st = 'nap'; pulse = 0; say('Napping…', 1e9); } },
+  '/speed': () => $('#speed').click(), '/home': () => $('#mode').click()};
+const cmds = Object.entries(cmd).map(([k, f]) => ({t: k, f, stay: true}));
+const small = new Set('how do i can the a an on for to my of in with is it what use please and'.split(' '));
+const alias = {pc: 'windows', macbook: 'mac', apple: 'mac', laptop: '', computer: '', phone: 'phones', '401(k)': '401k', uninstall: 'remove', texts: 'texts', email: 'e-mail', wifi: 'office', price: 'costs', cost: 'costs'};
+const q = $('#q'); let found = [], sel = 0;
+const find = v => { v = v.toLowerCase().trim(); if (!v) return [];
+  if (v[0] === '/') return cmds.filter(c => c.t.startsWith(v));
+  const w = v.split(/[\s,?]+/).filter(x => x && !small.has(x)).map(x => alias[x] ?? x).filter(Boolean); if (!w.length) return [];
+  return items.map(i => { const t = i.t.toLowerCase(), k = i.k.toLowerCase(); let s = 0; for (const x of w) s += t.includes(x) ? 3 : k.includes(x) ? 1 : -2; return {i, s}; })
+    .filter(o => o.s > 0).sort((m, n) => n.s - m.s).slice(0, 6).map(o => o.i); };
+const draw = () => { hits.replaceChildren(); hits.hidden = !q.value.trim();
+  found.forEach((f, n) => { const li = document.createElement('li'), t = document.createElement('button'); t.textContent = f.t; t.className = n === sel ? 'on' : ''; t.onclick = () => go(f); li.append(t); hits.append(li); });
+  if (!found.length && !hits.hidden) { const li = document.createElement('li'), t = document.createElement('p'); t.textContent = 'Nothing found. Try windows, mac, team, aws, iphone or update.'; li.append(t); hits.append(li); } };
+const go = f => { q.value = ''; found = []; draw(); if (!f.stay || touch) q.blur(); wake(); f.f(); };
+q.addEventListener('input', () => { sel = 0; found = find(q.value); draw(); wake(); if (on) { const z = q.getBoundingClientRect(); bubble(z.left + Math.min(z.width, q.value.length * 9.4), z.top - 6); } });
+q.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { q.value = ''; found = []; draw(); }
+  else if (found.length && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + found.length) % found.length; draw(); }
+  else if (e.key === 'Enter' && found[sel]) go(found[sel]); });
+addEventListener('pointerdown', e => { if (!e.target.closest('#bar')) { hits.hidden = true; } });
+q.addEventListener('focus', draw);
+}
+</script>
+</body>
+</html>
